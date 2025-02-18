@@ -35,6 +35,8 @@ public class SecurityConfig {
                     .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                     .toList();
 
+            // Use @PreAuthorize("hasRole('CTO')") on controller endpoint
+
             return new JwtAuthenticationToken(jwt, grantedAuthorities);
         })));
 
@@ -45,7 +47,7 @@ public class SecurityConfig {
 
         // Authorization
         http.authorizeHttpRequests(requests -> {
-            requests.requestMatchers("/api/v1").authenticated();
+            requests.requestMatchers("/api/v1").authenticated(); // TODO update with endpoint
             requests.anyRequest().denyAll();
         });
 
