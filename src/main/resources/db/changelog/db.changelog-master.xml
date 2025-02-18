@@ -89,7 +89,7 @@
             <column name="id_template_query_profile" type="BIGINT">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
-            <column name="name" type="VARCHAR">
+            <column name="name" type="VARCHAR(20)">
                 <constraints nullable="false"/>
             </column>
             <column name="id_cto" type="BIGINT">
@@ -122,32 +122,32 @@
                                  referencedTableName="site" referencedColumnNames="id_site"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
 
-        <addForeignKeyConstraint constraintName="fk_employee_project_employee"
+        <addForeignKeyConstraint constraintName="fk_employee_with_project_employee"
                                  baseTableName="employee_with_project" baseColumnNames="fk_id_profile_employee"
                                  referencedTableName="profile_employee" referencedColumnNames="id_profile_employee"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
 
-        <addForeignKeyConstraint constraintName="fk_employee_project_project"
+        <addForeignKeyConstraint constraintName="fk_employee_with_project_project"
                                  baseTableName="employee_with_project" baseColumnNames="fk_id_project"
                                  referencedTableName="project" referencedColumnNames="id_project"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
 
-        <addForeignKeyConstraint constraintName="fk_employee_skill_skill"
+        <addForeignKeyConstraint constraintName="fk_employee_with_skill_skill"
                                  baseTableName="employee_with_skill" baseColumnNames="fk_id_skill"
                                  referencedTableName="skill" referencedColumnNames="id_skill"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
 
-        <addForeignKeyConstraint constraintName="fk_employee_skill_employee"
+        <addForeignKeyConstraint constraintName="fk_employee_with_skill_employee"
                                  baseTableName="employee_with_skill" baseColumnNames="fk_id_profile_employee"
                                  referencedTableName="profile_employee" referencedColumnNames="id_profile_employee"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
 
-        <addForeignKeyConstraint constraintName="fk_template_query_skill_profile_skill"
+        <addForeignKeyConstraint constraintName="fk_template_query_profile_with_skill_skill"
                                  baseTableName="template_query_profile_with_skill" baseColumnNames="fk_id_skill"
                                  referencedTableName="skill" referencedColumnNames="id_skill"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
 
-        <addForeignKeyConstraint constraintName="fk_template_query_skill_profile_template"
+        <addForeignKeyConstraint constraintName="fk_template_query_profile_with_skill_template"
                                  baseTableName="template_query_profile_with_skill" baseColumnNames="fk_id_template_query_profile"
                                  referencedTableName="template_query_profile" referencedColumnNames="id_template_query_profile"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
