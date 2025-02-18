@@ -1,0 +1,22 @@
+# Documentation du projet
+
+## Postgres
+
+Pour lancer la base de donnée placez-vous à la racine du projet et taper la commande : 
+```bash
+docker compose up
+```
+
+Si tout se passe bien la base de donnée postgres devrait être démaré avec un conteneur `pgadmin` disponible à l'adresse : [pgadmin](http://localhost:8888).
+
+Pour vous connecter au serveur postgres : clic droit sur server -> register -> server.
+
+Et rentré ces informations : 
+- `name` : la valeur que vous désirer.
+dans l'onglet connection :
+- `Host name/address` : backend-db (le nom du conteneur postgres instancier par le docker-compose)
+- `Port` : 5432
+- `Username`: admin
+- `Password`:admin
+
+> En développement on utilisera la configuration du `application-dev.properties`. Pour se faire il faut se rendre dans "edit run configuration" et dans la case `active profile` retré : dev. 
