@@ -26,7 +26,7 @@ public class TemplateQuery {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "min_expected_experience", nullable = false)
-    private EXPERIENCE minExpectedExperience;
+    private ExperienceType minExpectedExperience;
 
     @Column(name = "start_date")
     private LocalDateTime startDate;
