@@ -9,6 +9,7 @@ import java.util.Date;
 @Getter
 @Setter
 @Entity
+@Table(name = "employee_with_project")
 public class EmployeeProject {
 
   @EmbeddedId

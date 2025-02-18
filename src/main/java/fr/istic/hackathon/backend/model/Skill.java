@@ -22,9 +22,9 @@ public class Skill {
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
-            name = "employee_skills",
-            joinColumns = @JoinColumn(name = "skill_id"),
-            inverseJoinColumns = @JoinColumn(name = "profileEmployee_id")
+            name = "employee_with_skills",
+            joinColumns = @JoinColumn(name = "id_skill"),
+            inverseJoinColumns = @JoinColumn(name = "id_profile_employee")
     )
     private List<ProfileEmployee> profileEmployees;
 }

@@ -26,9 +26,6 @@ public class Project {
     private String endDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "site_id")
+    @JoinColumn(name = "id_site")
     private Site site;
-
-    @ManyToMany(mappedBy = "project")
-    private List<ProfileEmployee> profileEmployee;
 }

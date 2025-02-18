@@ -17,26 +17,22 @@ public class ProfileEmployee {
     @Column(name = "id_profile_employee", nullable = false)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "first_name", nullable = false)
     private String firstName;
 
-    @Column(nullable = false)
+    @Column(name = "last_name", nullable = false)
     private String lastName;
 
-    @Column(nullable = false)
+    @Column(name = "mail", nullable = false)
     private String mail;
 
     @ManyToMany(mappedBy = "profileEmployees", fetch = FetchType.LAZY)
     private List<Skill> skills;
 
-    @Column(nullable = false)
+    @Column(name = "experience_years", nullable = false)
     private Integer experienceYears;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "site_id")
+    @JoinColumn(name = "id_site")
     private Site site;
-
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(joinColumns = @JoinColumn(name = "profileEmployee_id"))
-    private List<Project> project;
 }
