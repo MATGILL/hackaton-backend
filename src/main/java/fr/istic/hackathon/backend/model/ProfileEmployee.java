@@ -33,6 +33,6 @@ public class ProfileEmployee {
     private Integer experienceYears;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_site")
+    @JoinColumn(name = "fk_id_site")
     private Site site;
 }

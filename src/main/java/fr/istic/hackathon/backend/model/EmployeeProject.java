@@ -17,12 +17,12 @@ public class EmployeeProject {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("employeeId")
-    @JoinColumn(name = "fk_employee")
+    @JoinColumn(name = "fk_id_employee")
     private ProfileEmployee employee;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("projectId")
-    @JoinColumn(name = "fk_project")
+    @JoinColumn(name = "fk_id_project")
     private Project project;
 
     @Column(name = "working_start_date", nullable = false)
