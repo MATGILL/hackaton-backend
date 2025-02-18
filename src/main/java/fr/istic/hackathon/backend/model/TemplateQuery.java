@@ -42,8 +42,8 @@ public class TemplateQuery {
                     CascadeType.MERGE
             })
     @JoinTable(name = "template_query_profile_with_skill",
-            joinColumns = @JoinColumn(name = "id_template_query_profile"),
-            inverseJoinColumns = @JoinColumn(name = "id_skill"))
+            joinColumns = @JoinColumn(name = "fk_id_template_query_profile"),
+            inverseJoinColumns = @JoinColumn(name = "fk_id_skill"))
     private List<Skill> skills;
 
     @Override

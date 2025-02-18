@@ -34,7 +34,7 @@ public class ProfileEmployee {
                     CascadeType.MERGE
             })
     @JoinTable(
-            name = "employee_with_skills",
+            name = "employee_with_skill",
             joinColumns = @JoinColumn(name = "fk_id_profile_employee"),
             inverseJoinColumns = @JoinColumn(name = "fk_id_skill")
     )
