@@ -18,6 +18,9 @@ public class Site {
     @Column(name = "id_site", nullable = false)
     private Long id;
 
+    @Column(name = "name", nullable = false)
+    private String name;
+
     @Override
     public final boolean equals(Object o) {
         if (this == o) return true;
@@ -33,7 +36,4 @@ public class Site {
     public final int hashCode() {
         return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
-
-    @Column(name = "name", nullable = false)
-    private String name;
 }
