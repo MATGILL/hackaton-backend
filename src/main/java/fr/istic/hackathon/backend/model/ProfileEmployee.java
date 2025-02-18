@@ -3,6 +3,8 @@ package fr.istic.hackathon.backend.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.List;
 
@@ -26,7 +28,16 @@ public class ProfileEmployee {
     @Column(name = "mail", nullable = false)
     private String mail;
 
-    @ManyToMany(mappedBy = "profileEmployees", fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            })
+    @JoinTable(
+            name = "employee_with_skills",
+            joinColumns = @JoinColumn(name = "fk_id_profile_employee"),
+            inverseJoinColumns = @JoinColumn(name = "fk_id_skill")
+    )
     private List<Skill> skills;
 
     @Column(name = "experience_years", nullable = false)

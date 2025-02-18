@@ -34,7 +34,11 @@ public class TemplateQuery {
     @Column(name = "end_date")
     private LocalDateTime endDate;
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            })
     @JoinTable(name = "template_query_profile_with_skill",
             joinColumns = @JoinColumn(name = "id_template_query_profile"),
             inverseJoinColumns = @JoinColumn(name = "id_skill"))

@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Getter
 @Setter
 @Entity
@@ -18,8 +20,8 @@ public class Project {
     private String name;
 
     @Column(name = "period_start_date", nullable = false)
-    private String startDate;
+    private LocalDateTime startDate;
 
     @Column(name = "period_end_date", nullable = false)
-    private String endDate;
+    private LocalDateTime endDate;
 }

@@ -10,8 +10,8 @@ import lombok.Setter;
 @Embeddable
 public class EmployeeProjectId {
 
-    @Column(name = "fk_id_employee", nullable = false)
-    private Long employeeId;
+    @Column(name = "fk_id_profile_employee", nullable = false)
+    private Long profileEmployeeId;
 
     @Column(name = "fk_id_project", nullable = false)
     private Long projectId;

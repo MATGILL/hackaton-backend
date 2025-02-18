@@ -20,11 +20,11 @@ public class Skill {
     @Column(name = "keyword", nullable = false)
     private String keyword;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "employee_with_skills",
-            joinColumns = @JoinColumn(name = "id_skill"),
-            inverseJoinColumns = @JoinColumn(name = "id_profile_employee")
-    )
+    @ManyToMany(mappedBy = "skills",
+            fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            })
     private List<ProfileEmployee> profileEmployees;
 }

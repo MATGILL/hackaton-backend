@@ -10,20 +10,10 @@ import java.time.LocalDateTime;
 @Setter
 @Entity
 @Table(name = "employee_with_project")
-public class EmployeeProject {
+public class EmployeeWithProject {
 
     @EmbeddedId
     private EmployeeProjectId id;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("employeeId")
-    @JoinColumn(name = "fk_id_employee")
-    private ProfileEmployee employee;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("projectId")
-    @JoinColumn(name = "fk_id_project")
-    private Project project;
 
     @Column(name = "working_start_date", nullable = false)
     private LocalDateTime workingStartDate;
