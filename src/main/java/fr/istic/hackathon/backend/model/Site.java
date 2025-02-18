@@ -14,7 +14,7 @@ import java.util.Objects;
 public class Site {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_site")
     @Column(name = "id_site", nullable = false)
     private Long id;
 

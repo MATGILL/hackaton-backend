@@ -5,6 +5,13 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="1" author="mathis">
+        <!-- Create sequences -->
+        <createSequence sequenceName="seq_profile_employee" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_project" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_site" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_skill" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_template_query_profile" startValue="1" incrementBy="50"/>
+
         <!-- Project table -->
         <createTable tableName="project">
             <column name="id_project" type="BIGINT">
@@ -13,10 +20,10 @@
             <column name="name" type="VARCHAR">
                 <constraints nullable="false"/>
             </column>
-            <column name="period_start_date" type="DATE">
+            <column name="period_start_date" type="TIMESTAMP">
                 <constraints nullable="false"/>
             </column>
-            <column name="period_end_date" type="DATE">
+            <column name="period_end_date" type="TIMESTAMP">
                 <constraints nullable="false"/>
             </column>
         </createTable>
@@ -31,6 +38,7 @@
             </column>
         </createTable>
 
+
         <!-- Skill keyword table -->
         <createTable tableName="skill">
             <column name="id_skill" type="BIGINT">
@@ -43,7 +51,7 @@
 
         <!-- Profile Employee table -->
         <createTable tableName="profile_employee">
-            <column name="id_profile_employee" type="BIGINT" autoIncrement="true">
+            <column name="id_profile_employee" type="BIGINT">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="first_name" type="VARCHAR">
@@ -69,8 +77,8 @@
             <column name="fk_id_project" type="BIGINT">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
-            <column name="working_start_date" type="DATE"/>
-            <column name="working_end_date" type="DATE"/>
+            <column name="working_start_date" type="TIMESTAMP"/>
+            <column name="working_end_date" type="TIMESTAMP"/>
         </createTable>
 
         <!-- Employee with skill table -->
@@ -92,16 +100,16 @@
             <column name="name" type="VARCHAR(100)">
                 <constraints nullable="false"/>
             </column>
-            <column name="id_cto" type="BIGINT">
+            <column name="id_cto" type="VARCHAR">
                 <constraints nullable="false"/>
             </column>
             <column name="min_expected_experience" type="VARCHAR(20)">
                 <constraints nullable="false"/>
             </column>
-            <column name="start_date" type="DATE">
+            <column name="start_date" type="TIMESTAMP">
                 <constraints nullable="true"/>
             </column>
-            <column name="end_date" type="DATE">
+            <column name="end_date" type="TIMESTAMP">
                 <constraints nullable="true"/>
             </column>
         </createTable>

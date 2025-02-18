@@ -15,7 +15,7 @@ import java.util.Objects;
 public class Skill {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_skill")
     @Column(name = "id_skill", nullable = false)
     private Long id;
 

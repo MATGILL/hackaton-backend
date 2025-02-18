@@ -16,7 +16,7 @@ import java.util.Objects;
 public class TemplateQuery {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_template_query_profile")
     @Column(name = "id_template_query_profile", nullable = false)
     private Long id;
 
