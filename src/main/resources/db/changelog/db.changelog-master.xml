@@ -95,7 +95,7 @@
             <column name="id_cto" type="BIGINT">
                 <constraints nullable="false"/>
             </column>
-            <column name="min_expected_experience" type="BIGINT">
+            <column name="min_expected_experience" type="VARCHAR">
                 <constraints nullable="false"/>
             </column>
             <column name="start_date" type="DATE">
