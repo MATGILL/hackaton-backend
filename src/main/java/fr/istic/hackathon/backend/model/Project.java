@@ -14,7 +14,7 @@ import java.util.Objects;
 @Table(name = "project")
 public class Project {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="seq_project")
     @Column(name = "id_project", nullable = false)
     private Long id;
 
