@@ -36,7 +36,7 @@
             <column name="id_skill" type="BIGINT">
                 <constraints primaryKey="true" unique="true" nullable="false"/>
             </column>
-            <column name="keyword" type="VARCHAR">
+            <column name="keyword" type="VARCHAR(100)">
                 <constraints nullable="false"/>
             </column>
         </createTable>
@@ -89,13 +89,13 @@
             <column name="id_template_query_profile" type="BIGINT">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
-            <column name="name" type="VARCHAR(20)">
+            <column name="name" type="VARCHAR(100)">
                 <constraints nullable="false"/>
             </column>
             <column name="id_cto" type="BIGINT">
                 <constraints nullable="false"/>
             </column>
-            <column name="min_expected_experience" type="VARCHAR">
+            <column name="min_expected_experience" type="VARCHAR(20)">
                 <constraints nullable="false"/>
             </column>
             <column name="start_date" type="DATE">
