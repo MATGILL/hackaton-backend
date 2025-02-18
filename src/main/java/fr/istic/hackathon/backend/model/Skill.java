@@ -17,7 +17,7 @@ public class Skill {
     @Column(name = "id_skill", nullable = false)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "keyword", nullable = false)
     private String keyword;
 
     @ManyToMany(fetch = FetchType.LAZY)

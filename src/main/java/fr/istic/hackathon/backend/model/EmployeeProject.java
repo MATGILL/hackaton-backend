@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -12,22 +12,22 @@ import java.util.Date;
 @Table(name = "employee_with_project")
 public class EmployeeProject {
 
-  @EmbeddedId
-  private EmployeeProjectId id;
+    @EmbeddedId
+    private EmployeeProjectId id;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @MapsId("employeeId")
-  @JoinColumn(name = "fk_employee")
-  private ProfileEmployee employee;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("employeeId")
+    @JoinColumn(name = "fk_employee")
+    private ProfileEmployee employee;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @MapsId("projectId")
-  @JoinColumn(name = "fk_project")
-  private Project project;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("projectId")
+    @JoinColumn(name = "fk_project")
+    private Project project;
 
-  @Column(name = "working_start_date")
-  private Date workingStartDate;
+    @Column(name = "working_start_date", nullable = false)
+    private LocalDateTime workingStartDate;
 
-  @Column(name = "working_end_date")
-  private Date workingEndDate;
+    @Column(name = "working_end_date", nullable = false)
+    private LocalDateTime workingEndDate;
 }

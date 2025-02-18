@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -21,16 +21,18 @@ public class TemplateQuery {
     @Column(name = "id_cto", nullable = false)
     private String idCTO;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false)
     private String name;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "min_expected_experience", nullable = false)
     private EXPERIENCE minExpectedExperience;
 
-    private Date startDate;
+    @Column(name = "start_date")
+    private LocalDateTime startDate;
 
-    private Date endDate;
+    @Column(name = "end_date")
+    private LocalDateTime endDate;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "template_query_profile_with_skill",

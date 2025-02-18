@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.List;
-
 @Getter
 @Setter
 @Entity
@@ -17,9 +15,6 @@ public class Site {
     @Column(name = "id_site", nullable = false)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false)
     private String name;
-
-    @OneToMany(mappedBy = "site", fetch = FetchType.LAZY)
-    private List<Project> projects;
 }
