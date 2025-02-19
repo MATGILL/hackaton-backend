@@ -1,6 +1,6 @@
 package fr.istic.hackathon.backend.controller;
 
-import fr.istic.hackathon.backend.model.dto.UserInfo;
+import fr.istic.hackathon.backend.model.dto.UserInfoDto;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -26,7 +26,7 @@ public class UserInfoController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @PreAuthorize("hasRole('HR') or hasRole('CTO')")
-    public UserInfo getUserInfo(Authentication authentication, JwtAuthenticationToken token) {
+    public UserInfoDto getUserInfo(Authentication authentication, JwtAuthenticationToken token) {
 
         List<String> roles = authentication.getAuthorities().stream()
                 .map(auth -> auth.getAuthority().replaceFirst("ROLE_", "").toUpperCase())
@@ -41,7 +41,7 @@ public class UserInfoController {
         String username = (String) token.getTokenAttributes().get("preferred_username");
         String email = (String) token.getTokenAttributes().get("email");
 
-        return new UserInfo(authentication.getName(), username, email, role);
+        return new UserInfoDto(authentication.getName(), username, email, role);
     }
 
 }
