@@ -1,9 +1,7 @@
 package fr.istic.hackathon.backend.service;
 
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
-import org.springframework.stereotype.Service;
 
-@Service
 public interface ProfileEmployeeService {
 
     /**
