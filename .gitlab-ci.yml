@@ -31,7 +31,7 @@ check-svc-run:
     - pierre_runner
 
 maven_test:
-  stage: build
+  stage: test
   image: maven:3.8.4-openjdk-21
   services:
     - name: docker:19.03.12-dind
