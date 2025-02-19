@@ -32,7 +32,7 @@ check-svc-run:
 
 maven_test:
   stage: test
-  image: maven:3.8.4-openjdk-21
+  image: openjdk:21-bullseye
   services:
     - name: docker:19.03.12-dind
       command: ["--tls=false"]
@@ -42,7 +42,7 @@ maven_test:
     COMPOSE_FILE: "docker-compose.yml"
     DOCKER_TLS_CERTDIR: ""
   before_script:
-    - apt-get update && apt-get install -y curl
+    - apt-get update && apt-get install -y curl maven
     - curl -L https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
     - chmod +x /usr/local/bin/docker-compose
   script:
