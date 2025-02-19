@@ -6,6 +6,7 @@ import fr.istic.hackathon.backend.service.impl.ProfileEmployeeServiceImpl;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -15,7 +16,14 @@ public class ProfileEmployeeController {
 
     private ProfileEmployeeServiceImpl profileEmployeeService;
 
+    /**
+     * Crée un nouvel employé.
+     *
+     * @param profileEmployeeDto le DTO de l'employé à créer
+     * @return le DTO de l'employé créé
+     */
     @PostMapping("/profile-employee")
+    @PreAuthorize("hasRole('HR')")
     public ResponseEntity<ProfileEmployeeDto> createEmployee(
             @RequestBody ProfileEmployeeDto profileEmployeeDto) {
         profileEmployeeService.createProfileEmployee(profileEmployeeDto);
@@ -32,12 +40,13 @@ public class ProfileEmployeeController {
      * @param orderBy     ordre de tri (ascendant ou descendant)
      * @return un EmployeePageDTO contenant la liste des employés et la page max
      */
-    @GetMapping("/profile-employees/{pageNo}/{itemPerPage}/{fullName}/{orderBy}")
+    @GetMapping("/profile-employees")
+    @PreAuthorize("hasRole('HR')")
     public ResponseEntity<EmployeePageDto> findAllEmployees(
-            @PathVariable int pageNo,
-            @PathVariable int itemPerPage,
-            @PathVariable String fullName,
-            @PathVariable String orderBy) {
+            @RequestParam int pageNo,
+            @RequestParam int itemPerPage,
+            @RequestParam String fullName,
+            @RequestParam String orderBy) {
 
         EmployeePageDto result = profileEmployeeService
                 .findAllEmployees(pageNo, itemPerPage, fullName, orderBy);
