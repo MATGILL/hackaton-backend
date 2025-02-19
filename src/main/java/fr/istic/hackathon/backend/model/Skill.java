@@ -1,5 +1,6 @@
 package fr.istic.hackathon.backend.model;
 
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,7 +20,7 @@ public class Skill {
     @Column(name = "id_skill", nullable = false)
     private Long id;
 
-    @Column(name = "keyword", nullable = false)
+    @Column(name = "keyword", nullable = false, unique = true)
     private String keyword;
 
     @ManyToMany(mappedBy = "skills",
@@ -44,5 +45,9 @@ public class Skill {
     @Override
     public final int hashCode() {
         return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
+    }
+
+    public SkillDto toDto() {
+        return new SkillDto(getId(), getKeyword());
     }
 }
