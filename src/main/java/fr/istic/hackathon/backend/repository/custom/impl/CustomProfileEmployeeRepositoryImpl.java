@@ -1,0 +1,47 @@
+package fr.istic.hackathon.backend.repository.custom.impl;
+
+import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.repository.custom.CustomProfileEmployeeRepository;
+import fr.istic.hackathon.backend.transformer.impl.ProfileEmployeeDtoTransformer;
+import jakarta.annotation.Nonnull;
+import jakarta.persistence.EntityManager;
+import lombok.AllArgsConstructor;
+import org.hibernate.query.Query;
+
+import java.util.Optional;
+
+@AllArgsConstructor
+public class CustomProfileEmployeeRepositoryImpl implements CustomProfileEmployeeRepository {
+    private final EntityManager entityManager;
+
+
+    @Nonnull
+    @Override
+    public Optional<ProfileEmployeeDto> getDtoById(Long id) {
+        final ProfileEmployeeDtoTransformer profileEmployeeDtoTransformer = new ProfileEmployeeDtoTransformer();
+
+        final String query = """
+            SELECT 
+                pe.id_profile_employee AS id_profile_employee,
+                pe.first_name AS firstname,
+                pe.last_name AS lastname,
+                pe.mail AS mail,
+                s.name AS site,
+                pe.experience_years AS experience_year,
+                sk.keyword AS skill_keyword
+            FROM profile_employee pe
+            LEFT JOIN employee_with_skill ews ON pe.id_profile_employee = ews.fk_id_profile_employee
+            LEFT JOIN skill sk ON ews.fk_id_skill = sk.id_skill
+            LEFT JOIN site s ON pe.fk_id_site = s.id_site
+            WHERE pe.id_profile_employee = :id
+        """;
+
+        //noinspection unchecked,JpaQueryApiInspection
+        return Optional.of((ProfileEmployeeDto) entityManager.createNativeQuery(query)
+                .setParameter("id", id)
+                .unwrap(Query.class)
+                .setTupleTransformer(profileEmployeeDtoTransformer)
+                .setResultListTransformer(profileEmployeeDtoTransformer)
+                .getResultList().getFirst());
+    }
+}
