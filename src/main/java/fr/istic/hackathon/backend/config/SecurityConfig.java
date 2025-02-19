@@ -47,7 +47,7 @@ public class SecurityConfig {
 
         // Authorization
         http.authorizeHttpRequests(requests -> {
-            requests.requestMatchers("/api/v1").authenticated(); // TODO update with endpoint
+            requests.requestMatchers("/api/**").authenticated();
             requests.anyRequest().denyAll();
         });
 
