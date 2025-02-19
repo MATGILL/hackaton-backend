@@ -22,7 +22,7 @@ public class ProfileEmployeeController {
      * @param profileEmployeeDto le DTO de l'employé à créer
      * @return le DTO de l'employé créé
      */
-    @PostMapping("/profile-employee")
+    @PostMapping(value = "/profile-employee", produces = "application/json")
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<ProfileEmployeeDto> createEmployee(
             @RequestBody ProfileEmployeeDto profileEmployeeDto) {
@@ -40,7 +40,7 @@ public class ProfileEmployeeController {
      * @param orderBy     ordre de tri (ascendant ou descendant)
      * @return un EmployeePageDTO contenant la liste des employés et la page max
      */
-    @GetMapping("/profile-employees")
+    @GetMapping(value = "/profile-employees", produces = "application/json")
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
