@@ -5,6 +5,7 @@ import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.service.impl.ProfileEmployeeServiceImpl;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class ProfileEmployeeController {
      * @param profileEmployeeDto le DTO de l'employé à créer
      * @return le DTO de l'employé créé
      */
-    @PostMapping(value = "/profile-employee", produces = "application/json")
+    @PostMapping(value = "/profile-employee", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<ProfileEmployeeDto> createEmployee(
             @RequestBody ProfileEmployeeDto profileEmployeeDto) {
@@ -40,7 +41,7 @@ public class ProfileEmployeeController {
      * @param orderBy     ordre de tri (ascendant ou descendant)
      * @return un EmployeePageDTO contenant la liste des employés et la page max
      */
-    @GetMapping(value = "/profile-employees", produces = "application/json")
+    @GetMapping(value = "/profile-employees", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
