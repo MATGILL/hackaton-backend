@@ -1,11 +1,14 @@
 package fr.istic.hackathon.backend.model;
 
+import fr.istic.hackathon.backend.model.dto.query.CreateTemplateQueryDto;
+import fr.istic.hackathon.backend.model.dto.query.TemplateQueryDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.proxy.HibernateProxy;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -46,6 +49,17 @@ public class TemplateQuery {
             inverseJoinColumns = @JoinColumn(name = "fk_id_skill"))
     private List<Skill> skills;
 
+    public TemplateQuery() { }
+
+    public TemplateQuery(CreateTemplateQueryDto dto, String ctoId, List<Skill> skills) {
+        this.minExpectedExperience = dto.minExpectedExperience();
+        this.startDate = dto.startDate();
+        this.endDate = dto.endDate();
+        this.name = dto.name();
+        this.idCTO = ctoId;
+        this.skills = skills;
+    }
+
     @Override
     public final boolean equals(Object o) {
         if (this == o) return true;
@@ -61,4 +75,13 @@ public class TemplateQuery {
     public final int hashCode() {
         return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
+
+    public TemplateQueryDto toDto() {
+        List<String> skillNames = skills.stream()
+                .map(Skill::getKeyword)
+                .toList();
+        return new TemplateQueryDto(id, name, minExpectedExperience, startDate, endDate, skillNames);
+    }
+
+
 }
