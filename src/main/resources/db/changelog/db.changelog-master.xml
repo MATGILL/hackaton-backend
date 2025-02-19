@@ -45,7 +45,7 @@
                 <constraints primaryKey="true" unique="true" nullable="false"/>
             </column>
             <column name="keyword" type="VARCHAR(100)">
-                <constraints nullable="false"/>
+                <constraints nullable="false" unique="true"/>
             </column>
         </createTable>
 

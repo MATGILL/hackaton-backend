@@ -19,7 +19,7 @@ public class Skill {
     @Column(name = "id_skill", nullable = false)
     private Long id;
 
-    @Column(name = "keyword", nullable = false)
+    @Column(name = "keyword", nullable = false, unique = true)
     private String keyword;
 
     @ManyToMany(mappedBy = "skills",
