@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @RestController
-@RequestMapping("/api/skills/")
+@RequestMapping("/api/v1/skills/")
 @AllArgsConstructor
 public class SkillController {
 
