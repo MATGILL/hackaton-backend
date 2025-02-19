@@ -22,7 +22,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -38,9 +37,21 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour le nom: " + profileEmployeeDto.siteName()));
 
-        List<Skill> skills = profileEmployeeDto.skillKeywords().stream().map(keyword -> skillRepository.findSkillByKeyword(keyword)
-                        .orElseThrow(() -> new SkillNotFoundException("Compétence introuvable pour le mot-clé: " + keyword)))
-                .collect(Collectors.toList());
+        List<String> keywords = profileEmployeeDto.skillKeywords();
+        List<Skill> skills = skillRepository.findSkillsByKeywords(keywords);
+
+        if (skills.size() != keywords.size()) {
+            List<String> foundKeywords = skills.stream()
+                    .map(Skill::getKeyword)
+                    .toList();
+            List<String> missingKeywords = keywords.stream()
+                    .filter(keyword -> !foundKeywords.contains(keyword))
+                    .toList();
+
+            if (!missingKeywords.isEmpty()) {
+                throw new SkillNotFoundException("Compétence introuvable pour le mot-clé: " + missingKeywords.getFirst());
+            }
+        }
 
         ProfileEmployee profileEmployee = new ProfileEmployee();
         profileEmployee.setFirstName(profileEmployeeDto.firstName());

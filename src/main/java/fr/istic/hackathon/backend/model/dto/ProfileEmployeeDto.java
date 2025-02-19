@@ -1,6 +1,5 @@
 package fr.istic.hackathon.backend.model.dto;
 
-import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -13,5 +12,5 @@ public record ProfileEmployeeDto(
         String mail,
         List<String> skillKeywords,
         Integer experienceYears,
-        String siteName) implements Serializable {
+        String siteName) {
 }
