@@ -1,6 +1,6 @@
 package fr.istic.hackathon.backend.service.impl;
 
-import fr.istic.hackathon.backend.exceptions.ProfileEmployeeNotFoundException;
+import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;

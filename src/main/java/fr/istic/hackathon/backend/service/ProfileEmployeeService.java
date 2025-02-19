@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 
-@Service
 public interface ProfileEmployeeService {
 
     /**

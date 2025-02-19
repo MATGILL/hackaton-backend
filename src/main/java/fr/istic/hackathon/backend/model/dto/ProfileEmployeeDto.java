@@ -42,17 +42,16 @@ public record ProfileEmployeeDto(
 
 
     /**
-     * This method takes another ResourceDTO, which may contain different values on all collection attributes (for
-     * example, different keywords), and adds them (if different) to itself
+     * This method takes another profileEmployeeDto, which may contain different values on all collection attributes and adds them to itself
      *
-     * @param resourceDTO another resource dto with all the non-collection fields supposed to be equals
-     * @return this resourceDTO updated
+     * @param profileEmployeeDto another profileEmployee dto with all the non-collection fields supposed to be equals
+     * @return this profileEmployeeDto updated
      */
-    public ProfileEmployeeDto concat(ProfileEmployeeDto resourceDTO) {
-        if (!this.equals(resourceDTO)) {
+    public ProfileEmployeeDto concat(ProfileEmployeeDto profileEmployeeDto) {
+        if (!this.equals(profileEmployeeDto)) {
             throw new IllegalArgumentException("ProfileEmployee dto is not the same");
         }
-        skillKeywords.addAll(resourceDTO.skillKeywords);
+        skillKeywords.addAll(profileEmployeeDto.skillKeywords);
         return this;
     }
 }
