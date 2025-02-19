@@ -84,13 +84,12 @@
         <!-- Employee with skill table -->
         <createTable tableName="employee_with_skill">
             <column name="fk_id_skill" type="BIGINT">
-                <constraints nullable="false" unique="true"/>
+                <constraints nullable="false" primaryKey="true"/>
             </column>
             <column name="fk_id_profile_employee" type="BIGINT">
-                <constraints nullable="false" unique="true"/>
+                <constraints nullable="false" primaryKey="true"/>
             </column>
         </createTable>
-        <addPrimaryKey tableName="employee_with_skill" columnNames="fk_id_skill,fk_id_profile_employee" constraintName="primary_key_constraint"/>
 
         <!-- template query table -->
         <createTable tableName="template_query_profile">
