@@ -45,7 +45,7 @@
                 <constraints primaryKey="true" unique="true" nullable="false"/>
             </column>
             <column name="keyword" type="VARCHAR(100)">
-                <constraints nullable="false"/>
+                <constraints nullable="false" unique="true"/>
             </column>
         </createTable>
 
@@ -160,4 +160,9 @@
                                  referencedTableName="template_query_profile" referencedColumnNames="id_template_query_profile"
                                  onDelete="CASCADE" onUpdate="CASCADE"/>
     </changeSet>
+
+    <changeSet id="2" author="waali">
+        <addUniqueConstraint tableName="skill" columnNames="keyword"/>
+    </changeSet>
+
 </databaseChangeLog>
