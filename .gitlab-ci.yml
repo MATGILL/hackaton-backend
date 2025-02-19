@@ -20,7 +20,7 @@ lint:
   tags:
     - pierre_runner
 
-test-svc:
+check-svc-run:
   extends: .compose-test
   stage: test
   variables:
@@ -29,3 +29,24 @@ test-svc:
       docker exec -t backend-db pg_isready -U POSTGRES_USER -d POSTGRES_DB || exit 1
   tags:
     - pierre_runner
+
+maven_test:
+  stage: build
+  image: maven:3.8.4-openjdk-21
+  services:
+    - name: docker:19.03.12-dind
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_DRIVER: "overlay2"
+    COMPOSE_FILE: "docker-compose.yml"
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apt-get update && apt-get install -y curl
+    - curl -L https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+    - chmod +x /usr/local/bin/docker-compose
+  script:
+    - docker-compose -f docker-compose.yml up -d
+    - mvn clean test -Dspring.profiles.active=dev
+  after_script:
+    - docker-compose down
