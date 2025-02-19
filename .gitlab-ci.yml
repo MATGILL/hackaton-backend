@@ -50,3 +50,5 @@ maven_test:
     - mvn clean test -Dspring.profiles.active=dev
   after_script:
     - docker-compose down
+  tags:
+    - pierre_runner
