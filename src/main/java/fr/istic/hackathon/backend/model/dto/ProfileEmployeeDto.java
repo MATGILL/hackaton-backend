@@ -5,6 +5,7 @@ import jakarta.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * DTO for {@link fr.istic.hackathon.backend.model.ProfileEmployee}
@@ -38,9 +39,6 @@ public record ProfileEmployeeDto(
         );
     }
 
-
-
-
     /**
      * This method takes another profileEmployeeDto, which may contain different values on all collection attributes and adds them to itself
      *
@@ -53,5 +51,18 @@ public record ProfileEmployeeDto(
         }
         skillKeywords.addAll(profileEmployeeDto.skillKeywords);
         return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ProfileEmployeeDto that = (ProfileEmployeeDto) o;
+        return Objects.equals(id, that.id) && Objects.equals(firstName, that.firstName) && Objects.equals(lastName, that.lastName) && Objects.equals(mail, that.mail) && Objects.equals(experienceYears, that.experienceYears) && Objects.equals(siteName, that.siteName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, firstName, lastName, mail, skillKeywords, experienceYears, siteName);
     }
 }
