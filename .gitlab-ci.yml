@@ -47,7 +47,7 @@ maven_test:
     - chmod +x /usr/local/bin/docker-compose
   script:
     - docker-compose -f docker-compose.yml up -d
-    - docker ps
+    - docker-compose ps
     - mvn clean test -Dspring.profiles.active=dev
   after_script:
     - docker-compose down
