@@ -1,0 +1,31 @@
+stages:
+  - lint
+  - test
+
+variables:
+  LINTER_IMAGE: "python:3.9.21-bullseye"
+  POSTGRES_USER: "admin"
+  POSTGRES_DB: "db_indiana_jobs"
+
+include:
+  - component: $CI_SERVER_FQDN/hackaton/ci_catalog/compose-test@1.0.2
+
+lint:
+  stage: lint
+  image: $LINTER_IMAGE
+  script:
+    - pip install yamllint
+    - yamllint docker-compose.yml
+    - echo "Validation completed successfully!"
+  tags:
+    - pierre_runner
+
+test-svc:
+  extends: .compose-test
+  stage: test
+  variables:
+    DOCKER_COMPOSE_TEST_CMD: |
+      if docker compose ps --all --filter status=exited 2>/dev/null | grep -q "Exit"; then echo "Error: Not all containers are running" >&2; docker compose ps --all; docker compose down; exit 1; else echo "All containers are running."; fi 
+      docker exec -t backend-db pg_isready -U POSTGRES_USER -d POSTGRES_DB || exit 1
+  tags:
+    - pierre_runner
