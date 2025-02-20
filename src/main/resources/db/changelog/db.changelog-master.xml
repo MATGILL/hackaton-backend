@@ -164,4 +164,23 @@
         <addUniqueConstraint tableName="skill" columnNames="keyword"/>
     </changeSet>
 
+    <changeSet id="3" author="mathis" context="dev">
+        <!-- Load data from CSV files -->
+        <loadData tableName="site" file="mock_data/sites.csv" separator="," encoding="UTF-8">
+            <column name="id_site" type="BIGINT"/>
+            <column name="name" type="VARCHAR"/>
+        </loadData>
+
+        <loadData tableName="profile_employee" file="mock_data/profile_employees.csv" separator="," encoding="UTF-8">
+            <column name="id_profile_employee" type="BIGINT"/>
+            <column name="last_name" type="VARCHAR"/>
+            <column name="first_name" type="VARCHAR"/>
+            <column name="mail" type="VARCHAR"/>
+            <column name="experience_years" type="INT"/>
+            <column name="fk_id_site" type="BIGINT"/>
+        </loadData>
+
+    </changeSet>
+
+
 </databaseChangeLog>
