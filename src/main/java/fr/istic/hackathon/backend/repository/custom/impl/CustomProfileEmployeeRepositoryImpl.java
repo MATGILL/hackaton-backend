@@ -7,11 +7,6 @@ import jakarta.annotation.Nonnull;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 import org.hibernate.query.Query;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.PageImpl;
-
-import java.util.List;
 import java.util.Optional;
 
 @AllArgsConstructor

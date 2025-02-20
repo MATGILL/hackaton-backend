@@ -1,4 +1,4 @@
-package fr.istic.hackathon.backend.error;
+package fr.istic.hackathon.backend.exception;
 
 import lombok.Getter;
 import org.springframework.http.HttpStatus;

@@ -1,8 +1,6 @@
 package fr.istic.hackathon.backend.repository.custom;
 
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;

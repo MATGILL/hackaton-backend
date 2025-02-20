@@ -1,4 +1,4 @@
-package fr.istic.hackathon.backend.error;
+package fr.istic.hackathon.backend.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
