@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="mathis">
+        <!-- Create sequences -->
+        <createSequence sequenceName="seq_profile_employee" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_project" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_site" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_skill" startValue="1" incrementBy="50"/>
+        <createSequence sequenceName="seq_template_query_profile" startValue="1" incrementBy="50"/>
+
+        <!-- Project table -->
+        <createTable tableName="project">
+            <column name="id_project" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="period_start_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="period_end_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Site table -->
+        <createTable tableName="site">
+            <column name="id_site" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+
+        <!-- Skill keyword table -->
+        <createTable tableName="skill">
+            <column name="id_skill" type="BIGINT">
+                <constraints primaryKey="true" unique="true" nullable="false"/>
+            </column>
+            <column name="keyword" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Profile Employee table -->
+        <createTable tableName="profile_employee">
+            <column name="id_profile_employee" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mail" type="VARCHAR">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="experience_years" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="fk_id_site" type="BIGINT"/>
+        </createTable>
+
+        <!-- Employee Project table -->
+        <createTable tableName="employee_with_project">
+            <column name="fk_id_profile_employee" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="fk_id_project" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="working_start_date" type="TIMESTAMP"/>
+            <column name="working_end_date" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Employee with skill table -->
+        <createTable tableName="employee_with_skill">
+            <column name="fk_id_skill" type="BIGINT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="fk_id_profile_employee" type="BIGINT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="employee_with_skill" columnNames="fk_id_skill,fk_id_profile_employee" constraintName="primary_key_constraint"/>
+
+        <!-- template query table -->
+        <createTable tableName="template_query_profile">
+            <column name="id_template_query_profile" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="id_cto" type="VARCHAR">
+                <constraints nullable="false"/>
+            </column>
+            <column name="min_expected_experience" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_date" type="TIMESTAMP">
+                <constraints nullable="true"/>
+            </column>
+            <column name="end_date" type="TIMESTAMP">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <!-- template query skill table -->
+        <createTable tableName="template_query_profile_with_skill">
+            <column name="fk_id_template_query_profile"  type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_template_query_skill_profile_1"/>
+            </column>
+            <column name="fk_id_skill" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_template_query_skill_profile_1"/>
+            </column>
+        </createTable>
+
+        <!-- Foreign Keys -->
+        <addForeignKeyConstraint constraintName="fk_profile_employee_site"
+                                 baseTableName="profile_employee" baseColumnNames="fk_id_site"
+                                 referencedTableName="site" referencedColumnNames="id_site"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint constraintName="fk_employee_with_project_employee"
+                                 baseTableName="employee_with_project" baseColumnNames="fk_id_profile_employee"
+                                 referencedTableName="profile_employee" referencedColumnNames="id_profile_employee"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint constraintName="fk_employee_with_project_project"
+                                 baseTableName="employee_with_project" baseColumnNames="fk_id_project"
+                                 referencedTableName="project" referencedColumnNames="id_project"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint constraintName="fk_employee_with_skill_skill"
+                                 baseTableName="employee_with_skill" baseColumnNames="fk_id_skill"
+                                 referencedTableName="skill" referencedColumnNames="id_skill"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint constraintName="fk_employee_with_skill_employee"
+                                 baseTableName="employee_with_skill" baseColumnNames="fk_id_profile_employee"
+                                 referencedTableName="profile_employee" referencedColumnNames="id_profile_employee"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint constraintName="fk_template_query_profile_with_skill_skill"
+                                 baseTableName="template_query_profile_with_skill" baseColumnNames="fk_id_skill"
+                                 referencedTableName="skill" referencedColumnNames="id_skill"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint constraintName="fk_template_query_profile_with_skill_template"
+                                 baseTableName="template_query_profile_with_skill" baseColumnNames="fk_id_template_query_profile"
+                                 referencedTableName="template_query_profile" referencedColumnNames="id_template_query_profile"
+                                 onDelete="CASCADE" onUpdate="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>
