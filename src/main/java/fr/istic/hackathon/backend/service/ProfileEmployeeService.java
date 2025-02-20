@@ -15,7 +15,7 @@ public interface ProfileEmployeeService {
      */
     ProfileEmployeeDto getProfileEmployeeById(Long id);
 
-    void createProfileEmployee(ProfileEmployeeDto profileEmployeeDto);
+    ProfileEmployeeDto createProfileEmployee(ProfileEmployeeDto profileEmployeeDto);
 
     EmployeePageDto findAllEmployees(int pageNo, int itemPerPage, String fullName, String orderBy);
 }

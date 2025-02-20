@@ -33,8 +33,7 @@ public class ProfileEmployeeController {
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<ProfileEmployeeDto> createEmployee(
             @RequestBody ProfileEmployeeDto profileEmployeeDto) {
-        profileEmployeeService.createProfileEmployee(profileEmployeeDto);
-        return new ResponseEntity<>(profileEmployeeDto, HttpStatus.CREATED);
+        return new ResponseEntity<>(profileEmployeeService.createProfileEmployee(profileEmployeeDto), HttpStatus.CREATED);
     }
 
     /**
