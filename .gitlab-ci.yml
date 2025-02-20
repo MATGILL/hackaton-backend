@@ -2,17 +2,14 @@ stages:
   - lint
   - test
 
-variables:
-  LINTER_IMAGE: "python:3.9.21-bullseye"
-  POSTGRES_USER: "admin"
-  POSTGRES_DB: "db_indiana_jobs"
-
 include:
   - component: $CI_SERVER_FQDN/hackaton/ci_catalog/compose-test@1.0.2
 
 lint:
   stage: lint
   image: $LINTER_IMAGE
+  variables:
+    LINTER_IMAGE: "python:3.9.21-bullseye"
   script:
     - pip install yamllint
     - yamllint docker-compose.yml
@@ -42,27 +39,3 @@ maven_test:
     echo "Tests finished"
   tags:
     - pierre_runner
-
-# maven_test:
-#   stage: test
-#   image: openjdk:21-bullseye
-#   services:
-#     - name: docker:24.0.5
-#       command: ["--tls=false","--storage-driver=overlay2"]
-#   variables:
-#     DOCKER_HOST: "tcp://docker:2375"
-#     DOCKER_DRIVER: "overlay2"
-#     COMPOSE_FILE: "docker-compose.yml"
-#     DOCKER_TLS_CERTDIR: ""
-#   before_script:
-#     - apt-get update && apt-get install -y curl maven
-#     - curl -L https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
-#     - chmod +x /usr/local/bin/docker-compose
-#   script:
-#     - docker-compose -f docker-compose.yml up -d
-#     - docker-compose ps
-#     - mvn clean test -Dspring.profiles.active=dev
-#   after_script:
-#     - docker-compose down
-#   tags:
-#     - pierre_runner
