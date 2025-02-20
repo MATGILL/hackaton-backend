@@ -1,10 +1,13 @@
 package fr.istic.hackathon.backend.service.impl;
 
 import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
+import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Service;
 
 import fr.istic.hackathon.backend.error.SiteNotFoundException;
@@ -37,6 +40,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     private final ProfileEmployeeRepository profileEmployeeRepository;
     private SkillRepository skillRepository;
     private SiteRepository siteRepository;
+    private ProfileEmployeeMapper profileEmployeeMapper;
 
     @Override
     public ProfileEmployeeDto getProfileEmployeeById(Long id) {
@@ -78,28 +82,31 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     }
 
     @Override
+    @Transactional
     public EmployeePageDto findAllEmployees(int pageNo, int itemPerPage, String fullName, String orderBy) {
         Sort sort = orderBy.equalsIgnoreCase("desc")
                 ? Sort.by("firstName").descending()
                 : Sort.by("firstName").ascending();
         Pageable pageable = PageRequest.of(pageNo, itemPerPage, sort);
-        Page<ProfileEmployeeDto> pageResult;
+        Page<ProfileEmployee> pageResult;
 
         String trimmedName = fullName == null ? "" : fullName.trim();
         String[] nameParts = trimmedName.split("\\s+");
 
         if (nameParts.length >= 2) {
-            // If fullName is composite (e.g., "John Doe"), we can search by first and last name.
-            Page<ProfileEmployeeDto> pageResult1 = profileEmployeeRepository.findEmployeePageDtoByFirstnameAndLastname(nameParts[0], nameParts[1], pageable);
-            Page<ProfileEmployeeDto> pageResult2 = profileEmployeeRepository.findEmployeePageDtoByFirstnameAndLastname(nameParts[1], nameParts[0], pageable);
-
+            Page<ProfileEmployee> pageResult1 = profileEmployeeRepository.findEmployeePageDtoByFirstnameAndLastname(nameParts[0], nameParts[1], pageable);
+            Page<ProfileEmployee> pageResult2 = profileEmployeeRepository.findEmployeePageDtoByFirstnameAndLastname(nameParts[1], nameParts[0], pageable);
             pageResult = PageUtils.mergePages(pageResult1, pageResult2);
         } else {
-            // If only one token is provided, use the fullName search
             pageResult = profileEmployeeRepository.findEmployeePageDtoByFullName(trimmedName, pageable);
         }
 
-        return new EmployeePageDto(pageResult.getContent(), pageResult.getTotalPages());
+        // ⚡ Utilisation de MapStruct pour le mapping propre
+        List<ProfileEmployeeDto> listDto = pageResult.getContent().stream()
+                .map(profileEmployeeMapper::toDto)
+                .toList();
+
+        return new EmployeePageDto(listDto, pageResult.getTotalPages());
     }
 
 }

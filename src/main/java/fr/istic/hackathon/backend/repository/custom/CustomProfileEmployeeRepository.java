@@ -10,11 +10,4 @@ import java.util.Optional;
 @Repository
 public interface CustomProfileEmployeeRepository {
     Optional<ProfileEmployeeDto> getDtoById(Long id);
-
-    Page<ProfileEmployeeDto> findEmployeePageDtoByFullName(String fullName, Pageable pageable);
-
-    Page<ProfileEmployeeDto> findEmployeePageDtoByFirstnameAndLastname(
-            String firstname,
-            String lastname,
-            Pageable pageable);
 }
