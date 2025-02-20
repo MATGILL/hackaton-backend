@@ -1,6 +1,6 @@
 ---
 services:
-  postgres-db:
+  postgres-api-db:
     container_name: backend-db
     image: postgres
     restart: always
@@ -24,7 +24,8 @@ services:
     volumes:
       - ./volumes/pgadmin:/var/lib/pgadmin
     depends_on:
-      - postgres-db
+      - postgres-api-db
+      - postgres-keycloak-db
 
   keycloak:
     image: quay.io/keycloak/keycloak:latest
@@ -32,7 +33,7 @@ services:
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
       KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://keycloakdb/${POSTGRES_KC_DB}
+      KC_DB_URL: jdbc:postgresql://postgres-keycloak-db/${POSTGRES_KC_DB}
       KC_DB_USERNAME: ${POSTGRES_KC_USER}
       KC_DB_PASSWORD: ${POSTGRES_KC_PASSWORD}
     ports:
@@ -46,7 +47,7 @@ services:
       - --import-realm
 
   postgres-keycloak-db:
-    container_name: keycloakdb
+    container_name: ${POSTGRES_KC_CONTAINER_NAME}
     image: postgres
     restart: always
     environment:
