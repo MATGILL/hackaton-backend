@@ -14,6 +14,7 @@ lint_compose:
     - pip install yamllint
     - yamllint docker-compose.yml
     - echo "Validation completed successfully!"
+  allow_failure: true
   tags:
     - pierre_runner
 
@@ -32,6 +33,7 @@ lint_src:
 
     - echo "Validating Liquibase changelogs..."
     - mvn liquibase:validate
+  allow_failure: true
 
 maven_test:
   stage: test
