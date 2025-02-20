@@ -1,0 +1,51 @@
+id_skill,keyword
+1,Python
+2,Java
+3,JavaScript
+4,React
+5,Angular
+6,Vue.js
+7,Node.js
+8,Spring Boot
+9,Django
+10,Flask
+11,Ruby on Rails
+12,SQL
+13,PostgreSQL
+14,MySQL
+15,MongoDB
+16,DevOps
+17,Docker
+18,Kubernetes
+19,Terraform
+20,CI/CD
+21,Machine Learning
+22,Deep Learning
+23,Data Science
+24,Big Data
+25,Cloud Computing
+26,AWS
+27,Azure
+28,GCP
+29,Networking
+30,Cybersecurity
+31,Blockchain
+32,Web Development
+33,Mobile Development
+34,Android
+35,iOS
+36,Unity
+37,Game Development
+38,Embedded Systems
+39,IoT
+40,Agile Methodology
+41,Scrum
+42,Project Management
+43,Software Architecture
+44,System Design
+45,Test Automation
+46,QA Testing
+47,REST API
+48,GraphQL
+49,Microservices
+50,Containerization

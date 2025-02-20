@@ -164,4 +164,52 @@
         <addUniqueConstraint tableName="skill" columnNames="keyword"/>
     </changeSet>
 
+    <changeSet id="3" author="mathis" context="dev">
+        <!-- Load data from CSV files -->
+        <loadData tableName="site" file="mock_data/sites.csv" separator="," encoding="UTF-8">
+            <column name="id_site" type="BIGINT"/>
+            <column name="name" type="VARCHAR"/>
+        </loadData>
+
+        <!-- Load Profile Employee -->
+        <loadData tableName="profile_employee" file="mock_data/profile_employees.csv" separator="," encoding="UTF-8">
+            <column name="id_profile_employee" type="BIGINT"/>
+            <column name="last_name" type="VARCHAR"/>
+            <column name="first_name" type="VARCHAR"/>
+            <column name="mail" type="VARCHAR"/>
+            <column name="experience_years" type="INT"/>
+            <column name="fk_id_site" type="BIGINT"/>
+        </loadData>
+
+        <!-- Load Skills -->
+        <loadData tableName="skill" file="mock_data/skills.csv" separator="," encoding="UTF-8">
+            <column name="id_skill" type="BIGINT"/>
+            <column name="keyword" type="VARCHAR(100)"/>
+        </loadData>
+
+        <!-- Load Project -->
+        <loadData tableName="project" file="mock_data/projects.csv" separator="," encoding="UTF-8">
+            <column name="id_project" type="BIGINT"/>
+            <column name="name" type="VARCHAR(100)"/>
+            <column name="period_start_date" type="VARCHAR(100)"/>
+            <column name="period_end_date" type="VARCHAR(100)"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="4" author="mathis" context="dev">
+        <!-- Load Employee with Skill data -->
+        <loadData tableName="employee_with_skill" file="mock_data/employee_with_skill.csv" separator="," encoding="UTF-8">
+            <column name="fk_id_skill" type="BIGINT"/>
+            <column name="fk_id_profile_employee" type="BIGINT"/>
+        </loadData>
+
+        <loadData tableName="employee_with_project" file="mock_data/employee_with_project.csv" separator="," encoding="UTF-8">
+            <column name="fk_id_profile_employee" type="BIGINT"/>
+            <column name="fk_id_project" type="BIGINT"/>
+            <column name="working_start_date" type="TIMESTAMP"/>
+            <column name="working_end_date" type="TIMESTAMP"/>
+        </loadData>
+    </changeSet>
+
+
 </databaseChangeLog>
