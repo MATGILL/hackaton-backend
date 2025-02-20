@@ -1,0 +1,25 @@
+package fr.istic.hackathon.backend.controller;
+
+import fr.istic.hackathon.backend.model.dto.EmployeeWithProjectDto;
+import fr.istic.hackathon.backend.service.EmployeeWithProjectService;
+import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@AllArgsConstructor
+@RequestMapping("/api/v1/employee-with-project")
+public class EmployeeWithProjectController {
+
+    private final EmployeeWithProjectService employeeWithProjectService;
+
+    @PostMapping
+    public ResponseEntity<EmployeeWithProjectDto> createEmployeeWithProject(@RequestBody EmployeeWithProjectDto employeeWithProjectDto) {
+        employeeWithProjectService.addEmployeeToProject(employeeWithProjectDto);
+        return new ResponseEntity<>(employeeWithProjectDto, HttpStatus.CREATED);
+    }
+}
