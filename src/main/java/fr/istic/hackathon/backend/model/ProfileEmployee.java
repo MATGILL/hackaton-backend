@@ -15,7 +15,7 @@ import java.util.Objects;
 public class ProfileEmployee {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="seq_profile_employee")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_profile_employee")
     @Column(name = "id_profile_employee", nullable = false)
     private Long id;
 

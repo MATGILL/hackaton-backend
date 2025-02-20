@@ -20,7 +20,7 @@ public class CustomProfileEmployeeRepositoryImpl implements CustomProfileEmploye
     public Optional<ProfileEmployeeDto> getDtoById(Long id) {
         final ProfileEmployeeDtoTransformer profileEmployeeDtoTransformer = new ProfileEmployeeDtoTransformer();
 
-        final String query = """
+        @SuppressWarnings("SqlDialectInspection") final String query = """
             SELECT 
                 pe.id_profile_employee AS id_profile_employee,
                 pe.first_name AS firstname,
