@@ -35,7 +35,6 @@ import java.util.Objects;
 public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
 
     private final ProfileEmployeeRepository profileEmployeeRepository;
-    private ProfileEmployeeRepository profileEmployeeRepository;
     private SkillRepository skillRepository;
     private SiteRepository siteRepository;
 

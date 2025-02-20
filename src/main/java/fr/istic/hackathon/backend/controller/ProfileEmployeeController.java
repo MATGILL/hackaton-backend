@@ -19,7 +19,6 @@ public class ProfileEmployeeController {
     private final ProfileEmployeeService profileEmployeeService;
 
     @GetMapping(value = "/profile-employee/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
     public ResponseEntity<ProfileEmployeeDto> getProfileEmployeeById(@PathVariable Long id) {
         return ResponseEntity.ok(profileEmployeeService.getProfileEmployeeById(id));
     }
@@ -49,7 +48,6 @@ public class ProfileEmployeeController {
      * @return un EmployeePageDTO contenant la liste des employés et la page max
      */
     @GetMapping(value = "/profile-employees", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('HR')")
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
             @RequestParam int itemPerPage,
