@@ -59,7 +59,18 @@ services:
     volumes:
       - ./volumes/postgres-keycloak:/var/lib/postgresql/data
 
-
+  minio:
+    container_name: ${MINIO_CONTAINER_NAME}
+    image: bitnami/minio:latest
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - ./volumes/minio_data:/data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_DEFAULT_BUCKETS: ${MINIO_DEFAULT_BUCKETS}
 
 
 
