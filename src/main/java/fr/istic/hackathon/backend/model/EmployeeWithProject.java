@@ -1,9 +1,6 @@
 package fr.istic.hackathon.backend.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.proxy.HibernateProxy;
@@ -19,6 +16,16 @@ public class EmployeeWithProject {
 
     @EmbeddedId
     private EmployeeProjectId id;
+
+    @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @MapsId("profileEmployeeId")
+    @JoinColumn(name = "fk_id_profile_employee")
+    private ProfileEmployee profileEmployee;
+
+    @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @MapsId("projectId")
+    @JoinColumn(name = "fk_id_project")
+    private Project project;
 
     @Column(name = "working_start_date", nullable = false)
     private LocalDateTime workingStartDate;

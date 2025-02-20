@@ -1,9 +1,11 @@
 package fr.istic.hackathon.backend.service;
 
-import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
-import org.springframework.stereotype.Service;
+import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 public interface ProfileEmployeeService {
 
@@ -18,4 +20,8 @@ public interface ProfileEmployeeService {
     void createProfileEmployee(ProfileEmployeeDto profileEmployeeDto);
 
     EmployeePageDto findAllEmployees(int pageNo, int itemPerPage, String fullName, String orderBy);
+
+    EmployeePageDto findFilteredProfiles(List<Long> skills, ExperienceType experience,
+                                         LocalDateTime startDate, LocalDateTime endDate,
+                                         int pageNo, int itemPerPage);
 }
