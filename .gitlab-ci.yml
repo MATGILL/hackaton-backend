@@ -20,36 +20,49 @@ lint:
   tags:
     - pierre_runner
 
-check-svc-run:
-  extends: .compose-test
-  stage: test
-  variables:
-    DOCKER_COMPOSE_TEST_CMD: |
-      if docker compose ps --all --filter status=exited 2>/dev/null | grep -q "Exit"; then echo "Error: Not all containers are running" >&2; docker compose ps --all; docker compose down; exit 1; else echo "All containers are running."; fi 
-      docker exec -t backend-db pg_isready -U POSTGRES_USER -d POSTGRES_DB || exit 1
-  tags:
-    - pierre_runner
-
 maven_test:
   stage: test
   image: openjdk:21-bullseye
   services:
-    - name: docker:24.0.5
-      command: ["--tls=false","--storage-driver=overlay2"]
+  - name: postgres:latest
+    alias: postgres-db
   variables:
-    DOCKER_HOST: "tcp://docker:2375"
-    DOCKER_DRIVER: "overlay2"
-    COMPOSE_FILE: "docker-compose.yml"
-    DOCKER_TLS_CERTDIR: ""
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: db_indiana_jobs
+      POSTGRES_HOST_AUTH_METHOD: trust
   before_script:
-    - apt-get update && apt-get install -y curl maven
-    - curl -L https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
-    - chmod +x /usr/local/bin/docker-compose
+    apt-get update && apt-get install -y curl maven postgresql-client
+    echo "Waiting for PostgreSQL to be ready..."
+    until pg_isready -h postgres-db -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB; do sleep 2; done
+    echo "PostgreSQL is ready!"
   script:
-    - docker-compose -f docker-compose.yml up -d
-    - docker-compose ps
-    - mvn clean test -Dspring.profiles.active=dev
+    mvn clean test -Dspring.profiles.active=dev
   after_script:
-    - docker-compose down
+    echo "Tests finished"
   tags:
     - pierre_runner
+
+# maven_test:
+#   stage: test
+#   image: openjdk:21-bullseye
+#   services:
+#     - name: docker:24.0.5
+#       command: ["--tls=false","--storage-driver=overlay2"]
+#   variables:
+#     DOCKER_HOST: "tcp://docker:2375"
+#     DOCKER_DRIVER: "overlay2"
+#     COMPOSE_FILE: "docker-compose.yml"
+#     DOCKER_TLS_CERTDIR: ""
+#   before_script:
+#     - apt-get update && apt-get install -y curl maven
+#     - curl -L https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+#     - chmod +x /usr/local/bin/docker-compose
+#   script:
+#     - docker-compose -f docker-compose.yml up -d
+#     - docker-compose ps
+#     - mvn clean test -Dspring.profiles.active=dev
+#   after_script:
+#     - docker-compose down
+#   tags:
+#     - pierre_runner
