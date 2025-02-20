@@ -7,6 +7,7 @@ import jakarta.annotation.Nonnull;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 import org.hibernate.query.Query;
+
 import java.util.Optional;
 
 @AllArgsConstructor
