@@ -18,6 +18,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static fr.istic.hackathon.backend.BackendApplication.SPRING_PROFILES_ACTIVE;
 
@@ -44,12 +46,18 @@ public class SecurityConfig {
 
         // Authorization
         http.authorizeHttpRequests(requests -> {
-            requests.requestMatchers("/api/v1/**",
+            final List<String> allowedPaths = Stream.of("/api/v1/**",
                     "/actuator/**",
                     "/swagger-ui.html",
                     "/swagger-ui/**",
-                    "/v3/api-docs/**").permitAll();
-//            requests.anyRequest().denyAll();
+                    "/v3/api-docs/**").collect(Collectors.toList());
+
+            if ("dev".equals(activeProfile)) {
+                allowedPaths.add("/error"); // in dev mode, we want to access to this path
+            }
+
+            requests.requestMatchers(allowedPaths.toArray(String[]::new)).permitAll();
+            requests.anyRequest().denyAll();
         });
 
         return http.build();
