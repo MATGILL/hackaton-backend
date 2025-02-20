@@ -6,6 +6,7 @@ import fr.istic.hackathon.backend.service.TemplateQueryService;
 import jakarta.annotation.Nonnull;
 import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,7 +14,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @RestController
-@RequestMapping("/api/templates")
+@RequestMapping("/api/v1/templates")
 @AllArgsConstructor
 public class TemplateQueryController {
 
@@ -25,8 +26,8 @@ public class TemplateQueryController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @PreAuthorize("hasRole('CTO')")
-    public List<TemplateQueryDto> getTemplates() {
-        return templateQueryService.getTemplates();
+    public ResponseEntity<List<TemplateQueryDto>> getTemplates() {
+        return ResponseEntity.ok(templateQueryService.getTemplates());
     }
 
     @RequestMapping(
@@ -35,8 +36,8 @@ public class TemplateQueryController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @PreAuthorize("hasRole('CTO')")
-    public TemplateQueryDto createTemplate(@RequestBody @Nonnull CreateTemplateQueryDto dto) {
-        return templateQueryService.createTemplate(dto);
+    public ResponseEntity<TemplateQueryDto> createTemplate(@RequestBody @Nonnull CreateTemplateQueryDto dto) {
+        return ResponseEntity.ok(templateQueryService.createTemplate(dto));
     }
 
     @RequestMapping(
@@ -45,8 +46,8 @@ public class TemplateQueryController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @PreAuthorize("hasRole('CTO')")
-    public TemplateQueryDto getTemplate(@PathVariable @Nonnull Long id) {
-        return templateQueryService.getTemplateById(id);
+    public ResponseEntity<TemplateQueryDto> getTemplate(@PathVariable @Nonnull Long id) {
+        return ResponseEntity.ok(templateQueryService.getTemplateById(id));
     }
 
     @RequestMapping(
@@ -54,8 +55,8 @@ public class TemplateQueryController {
             path = "/{id}"
     )
     @PreAuthorize("hasRole('CTO')")
-    public Long deleteTemplate(@PathVariable @Nonnull Long id) {
-        return templateQueryService.deleteTemplateById(id);
+    public ResponseEntity<Long> deleteTemplate(@PathVariable @Nonnull Long id) {
+        return ResponseEntity.ok(templateQueryService.deleteTemplateById(id));
     }
 
 }
