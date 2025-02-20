@@ -28,9 +28,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 @SpringBootTest
-@TestPropertySource(
-        locations = "classpath:application-integration-test.properties"
-)
 class TemplateServiceTests {
 
     @Autowired
