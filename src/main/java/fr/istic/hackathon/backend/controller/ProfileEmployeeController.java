@@ -73,6 +73,10 @@ public class ProfileEmployeeController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public void uploadCV(@PathVariable Long id,  @RequestParam("file") MultipartFile file) {
+        if(file.getSize() > 10000000){
+            throw new HttpServerErrorException(HttpStatus.PAYLOAD_TOO_LARGE);
+        }
+
         InputStream stream = null;
         try {
             stream = file.getInputStream();
