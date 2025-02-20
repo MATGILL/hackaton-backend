@@ -1,6 +1,5 @@
 package fr.istic.hackathon.backend.service.impl;
 
-import fr.istic.hackathon.backend.controller.TemplateQueryController;
 import fr.istic.hackathon.backend.service.CvService;
 import io.minio.*;
 import java.io.InputStream;
@@ -15,11 +14,12 @@ import org.springframework.web.client.HttpServerErrorException;
 @Service
 @AllArgsConstructor
 public class CvServiceImpl implements CvService {
-    private MinioClient minioClient;
+
     private final Logger logger = Logger.getLogger(CvServiceImpl.class.getName());
 
+    private final String BUCKET_NAME = "employee-cv-pdf";
 
-    private final String BUCKET_NAME = "employee-cv";
+    private MinioClient minioClient;
 
     public void uploadCV(String objectName, InputStream inputStream, String contentType) {
         try {
