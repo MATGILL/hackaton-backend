@@ -37,7 +37,7 @@ maven_test:
     - until pg_isready -h postgres-db -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 2; done
     - echo "PostgreSQL is ready!"
   script:
-    mvn clean test -Dspring.profiles.active=dev
+    mvn clean test -Dspring.profiles.active=ci
   after_script:
     echo "Tests finished"
   tags:
