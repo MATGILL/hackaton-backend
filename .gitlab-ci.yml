@@ -1,0 +1,59 @@
+stages:
+  - lint
+  - test
+
+include:
+  - component: $CI_SERVER_FQDN/hackaton/ci_catalog/compose-test@1.0.2
+
+lint_compose:
+  stage: lint
+  image: $LINTER_IMAGE
+  variables:
+    LINTER_IMAGE: "python:3.9.21-bullseye"
+  script:
+    - pip install yamllint
+    - yamllint docker-compose.yml
+    - echo "Validation completed successfully!"
+  allow_failure: true
+  tags:
+    - pierre_runner
+
+lint_src:
+  stage: lint
+  image: maven:3.8.4-openjdk-11
+  script:
+    - echo "Cleaning the project..."
+    - mvn clean
+
+    - echo "Running Checkstyle..."
+    - mvn checkstyle:check -Dcheckstyle.config.location=config_lint.xml
+
+    - echo "Running PMD..."
+    - mvn pmd:check
+
+    - echo "Validating Liquibase changelogs..."
+    - mvn liquibase:validate
+  allow_failure: true
+
+maven_test:
+  stage: test
+  image: openjdk:21-bullseye
+  services:
+    - name: postgres:latest
+      alias: postgres-db
+  variables:
+    POSTGRES_USER: admin
+    POSTGRES_PASSWORD: admin
+    POSTGRES_DB: db_indiana_jobs
+    POSTGRES_HOST_AUTH_METHOD: trust
+  before_script:
+    - apt-get update && apt-get install -y curl maven postgresql-client
+    - echo "Waiting for PostgreSQL to be ready..."
+    - until pg_isready -h postgres-db -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 2; done
+    - echo "PostgreSQL is ready!"
+  script:
+    mvn clean test -Dspring.profiles.active=ci
+  after_script:
+    echo "Tests finished"
+  tags:
+    - pierre_runner
