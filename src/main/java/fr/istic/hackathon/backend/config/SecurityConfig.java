@@ -47,7 +47,7 @@ public class SecurityConfig {
 
         // Authorization
         http.authorizeHttpRequests(requests -> {
-            requests.requestMatchers("/api/**").authenticated();
+            requests.requestMatchers("/api/**").permitAll();
             requests.anyRequest().denyAll();
         });
 
