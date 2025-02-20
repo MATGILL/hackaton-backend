@@ -9,6 +9,5 @@ import java.util.Optional;
 public interface TemplateQueryRepository extends JpaRepository<TemplateQuery, Long> {
     List<TemplateQuery> findTemplateQueriesByIdCTO(String idCTO);
 
-    Optional<TemplateQuery> deleteByIdAndIdCTO(Long id, String idCTO);
 
 }

@@ -39,7 +39,7 @@ public class TemplateQuery {
     @Column(name = "end_date")
     private LocalDateTime endDate;
 
-    @ManyToMany(fetch = FetchType.LAZY,
+    @ManyToMany(fetch = FetchType.EAGER,
             cascade = {
                     CascadeType.PERSIST,
                     CascadeType.MERGE

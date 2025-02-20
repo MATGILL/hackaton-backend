@@ -9,7 +9,7 @@ public interface TemplateQueryService {
 
     List<TemplateQueryDto> getTemplates();
 
-    TemplateQueryDto deleteTemplate(Long id);
+    Long deleteTemplateById(Long id);
 
     TemplateQueryDto getTemplateById(Long id);
 

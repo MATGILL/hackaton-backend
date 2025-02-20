@@ -54,8 +54,8 @@ public class TemplateQueryController {
             path = "/{id}"
     )
     @PreAuthorize("hasRole('CTO')")
-    public TemplateQueryDto deleteTemplate(@PathVariable @Nonnull Long id) {
-        return templateQueryService.deleteTemplate(id);
+    public Long deleteTemplate(@PathVariable @Nonnull Long id) {
+        return templateQueryService.deleteTemplateById(id);
     }
 
 }

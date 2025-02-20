@@ -1,5 +1,6 @@
 package fr.istic.hackathon.backend.service.impl;
 
+import fr.istic.hackathon.backend.controller.TemplateQueryController;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.TemplateQuery;
 import fr.istic.hackathon.backend.model.dto.query.CreateTemplateQueryDto;
@@ -11,14 +12,21 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpServerErrorException;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class TemplateQueryServiceImpl implements TemplateQueryService {
+
+    private final Logger logger = Logger.getLogger(TemplateQueryServiceImpl.class.getName());
+
 
     private final TemplateQueryRepository templateQueryRepository;
     private final SkillsRepository skillsRepository;
@@ -33,35 +41,39 @@ public class TemplateQueryServiceImpl implements TemplateQueryService {
     }
 
     @Override
-    public TemplateQueryDto deleteTemplate(Long id) {
+    public Long deleteTemplateById(Long id) {
         String ctoId = getCtoId();
-        Optional<TemplateQuery> deletedTemplate = templateQueryRepository.deleteByIdAndIdCTO(id, ctoId);
-        if (deletedTemplate.isEmpty()) {
-            if(templateQueryRepository.existsById(id)) {
-                throw new HttpServerErrorException(HttpStatus.UNAUTHORIZED, "CTO id in token doesn't match the cto that own this template.");
-            } else {
-                throw new HttpServerErrorException(HttpStatus.NOT_FOUND);
-            }
-        } else {
-            return  deletedTemplate.get().toDto();
+        logger.log(Level.SEVERE, ctoId);
+
+        Optional<TemplateQuery> template = templateQueryRepository.findById(id);
+
+        if(template.isEmpty()) {
+            throw new HttpServerErrorException(HttpStatus.NOT_FOUND);
         }
+
+        if(!template.get().getIdCTO().equals(ctoId)) {
+            throw new HttpServerErrorException(HttpStatus.UNAUTHORIZED, "CTO id in token doesn't match the cto that own this template.");
+        }
+
+        templateQueryRepository.deleteById(id);
+        return id;
     }
 
     @Override
     public TemplateQueryDto getTemplateById(Long id) {
-        Optional<TemplateQuery> templateQuery = templateQueryRepository.findById(id);
-
         String ctoId = getCtoId();
-        if(templateQuery.isEmpty()) {
+
+        Optional<TemplateQuery> templateOpt = templateQueryRepository.findById(id);
+        if(templateOpt.isEmpty()) {
             throw new HttpServerErrorException(HttpStatus.NOT_FOUND);
-        } else {
-            TemplateQuery template = templateQuery.get();
-            if (template.getIdCTO().equals(ctoId)) {
-                return template.toDto();
-            } else {
-                throw new HttpServerErrorException(HttpStatus.UNAUTHORIZED, "CTO token id don't match the template cto id.");
-            }
         }
+
+        TemplateQuery template = templateOpt.get();
+        if(!template.getIdCTO().equals(ctoId)) {
+            throw new HttpServerErrorException(HttpStatus.UNAUTHORIZED, "CTO id in token doesn't match the cto that own this template.");
+        }
+
+        return template.toDto();
     }
 
     @Override
