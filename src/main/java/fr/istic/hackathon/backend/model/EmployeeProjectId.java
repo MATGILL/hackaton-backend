@@ -19,6 +19,15 @@ public class EmployeeProjectId {
     @Column(name = "fk_id_project", nullable = false)
     private Long projectId;
 
+    public EmployeeProjectId() {
+
+    }
+
+    public EmployeeProjectId(Long profileEmployeeId, Long projectId) {
+        this.profileEmployeeId = profileEmployeeId;
+        this.projectId = projectId;
+    }
+
     @Override
     public final boolean equals(Object o) {
         if (this == o) return true;
