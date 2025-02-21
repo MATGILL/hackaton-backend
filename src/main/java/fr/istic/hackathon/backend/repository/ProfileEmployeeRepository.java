@@ -19,18 +19,21 @@ public interface ProfileEmployeeRepository extends JpaRepository<ProfileEmployee
     @Query("""
             SELECT p
             FROM ProfileEmployee p
-            WHERE CONCAT(p.firstName, ' ', p.lastName) LIKE %:fullName%
+            WHERE CONCAT(LOWER(p.firstName), ' ', LOWER(p.lastName)) LIKE LOWER(CONCAT('%', :fullName, '%'))
             """)
     Page<ProfileEmployee> findEmployeePageDtoByFullName(@Param("fullName") String fullName, Pageable pageable);
+
 
     // This method searches using two parameters (firstName and lastName) and returns the DTO.
     @Query("""
             SELECT p
             FROM ProfileEmployee p
-            WHERE p.firstName = :firstname AND p.lastName = :lastname
+            WHERE LOWER(p.firstName) LIKE LOWER(CONCAT('%', :firstname, '%'))
+            AND LOWER(p.lastName) LIKE LOWER(CONCAT('%', :lastname, '%'))
             """)
     Page<ProfileEmployee> findEmployeePageDtoByFirstnameAndLastname(
             @Param("firstname") String firstname,
             @Param("lastname") String lastname,
             Pageable pageable);
+
 }
