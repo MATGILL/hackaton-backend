@@ -14,4 +14,6 @@ WORKDIR /app
 
 COPY --from=builder /app/target/backend-0.0.1-SNAPSHOT.jar /app/backend-0.0.1-SNAPSHOT.jar
 
+EXPOSE 8080
+
 ENTRYPOINT [ "java", "-jar", "-Dspring.profiles.active=prod", "backend-0.0.1-SNAPSHOT.jar" ]
