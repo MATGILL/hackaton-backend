@@ -15,7 +15,7 @@ import java.util.Objects;
 public class ProfileEmployee {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator="seq_profile_employee")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_profile_employee")
     @Column(name = "id_profile_employee", nullable = false)
     private Long id;
 
@@ -28,11 +28,7 @@ public class ProfileEmployee {
     @Column(name = "mail", nullable = false)
     private String mail;
 
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "employee_with_skill",
             joinColumns = @JoinColumn(name = "fk_id_profile_employee"),
