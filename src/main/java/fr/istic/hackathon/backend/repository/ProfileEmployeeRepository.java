@@ -5,12 +5,13 @@ import fr.istic.hackathon.backend.repository.custom.CustomProfileEmployeeReposit
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ProfileEmployeeRepository extends JpaRepository<ProfileEmployee, Long>, CustomProfileEmployeeRepository {
+public interface ProfileEmployeeRepository extends JpaRepository<ProfileEmployee, Long>, CustomProfileEmployeeRepository, JpaSpecificationExecutor<ProfileEmployee> {
 
     // This method uses a constructor expression to map ProfileEmployee fields into ProfileEmployeeDto.
     // Note: The skillKeywords field is set to null because JPQL does not easily support mapping a collection
