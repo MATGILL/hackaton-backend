@@ -96,10 +96,11 @@ public class ProfileEmployeeController {
      *                             une page ou un nombre d'éléments par page négatif).
      */
     @GetMapping(value = "/profile-employees/filter", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CTO')")
     public ResponseEntity<EmployeePageDto> filterAllEmployees(
             @RequestParam int pageNo,
             @RequestParam int itermPerPage,
-            @RequestParam(required = false) List<Long> skillsId,//TODO utiliser une liste de SkillDto
+            @RequestParam(required = false) List<Long> skillsId,
             @RequestParam(required = false) ExperienceType experience,
             @RequestParam(required = false) LocalDateTime start_date,
             @RequestParam(required = false) LocalDateTime end_date
