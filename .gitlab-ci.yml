@@ -1,5 +1,17 @@
 stages:
+  - lint
   - test
+  - build
+
+include:
+  - component: $CI_SERVER_FQDN/hackaton/ci_catalog/azure-login@1.0.4
+  - component: $CI_SERVER_FQDN/hackaton/ci_catalog/lint_nodejs@1.0.4
+  - component: $CI_SERVER_FQDN/hackaton/ci_catalog/lint_dockerfile@1.0.4
+  - component: $CI_SERVER_FQDN/hackaton/ci_catalog/build_push@1.0.4
+
+lint_dockerfile:
+  extends: .lint_dockerfile
+  stage: lint
 
 maven_test:
   stage: test
@@ -21,5 +33,18 @@ maven_test:
     mvn clean test -Dspring.profiles.active=ci
   after_script:
     echo "Tests finished"
+  tags:
+    - pierre_runner
+
+build_push:
+  extends:
+    - .azure-login
+    - .build_push
+  stage: build
+  variables:
+    IMAGE_NAME: "$ACR_NAME.azurecr.io/back_app"
+  after_script:
+    - echo "Image is $IMAGE_NAME:$CI_COMMIT_SHORT_SHA"
+    - echo "Push completed!"
   tags:
     - pierre_runner
