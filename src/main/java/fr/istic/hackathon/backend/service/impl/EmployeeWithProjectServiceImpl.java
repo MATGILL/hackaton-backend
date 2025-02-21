@@ -1,6 +1,7 @@
 package fr.istic.hackathon.backend.service.impl;
 
 import fr.istic.hackathon.backend.exception.EmployeeInProjectNotFoundException;
+import fr.istic.hackathon.backend.exception.ProfileEmployeeAlreadyInProject;
 import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
 import fr.istic.hackathon.backend.exception.ProjectNotFoundException;
 import fr.istic.hackathon.backend.mapper.EmployeeWithProjectMapper;
@@ -17,10 +18,8 @@ import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.ProjectRepository;
 import fr.istic.hackathon.backend.service.EmployeeWithProjectService;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.HttpServerErrorException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -49,10 +48,7 @@ public class EmployeeWithProjectServiceImpl implements EmployeeWithProjectServic
 
         EmployeeProjectId id = new EmployeeProjectId(employeeId, projectId);
         if (employeeWithProjectRepository.existsById(id)) {
-            throw new HttpServerErrorException(
-                    HttpStatus.CONFLICT,
-                    "Employee (" + employeeId + ") already assigned to project with id " + projectId
-            );
+            throw new ProfileEmployeeAlreadyInProject(projectId, employeeId);
         }
 
 
