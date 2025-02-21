@@ -4,7 +4,10 @@ import fr.istic.hackathon.backend.exception.EmployeeInProjectNotFoundException;
 import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
 import fr.istic.hackathon.backend.exception.ProjectNotFoundException;
 import fr.istic.hackathon.backend.mapper.EmployeeWithProjectMapper;
+import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
 import fr.istic.hackathon.backend.model.EmployeeProjectId;
+import fr.istic.hackathon.backend.model.EmployeeWithProject;
+import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Project;
 import fr.istic.hackathon.backend.model.dto.EmployeeProjectIdDto;
 import fr.istic.hackathon.backend.model.dto.EmployeeWithProjectDto;
@@ -16,6 +19,7 @@ import fr.istic.hackathon.backend.service.EmployeeWithProjectService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpServerErrorException;
 
 import java.time.LocalDateTime;
@@ -24,16 +28,18 @@ import java.util.Optional;
 
 @AllArgsConstructor
 @Service
+@Transactional
 public class EmployeeWithProjectServiceImpl implements EmployeeWithProjectService {
 
     private final EmployeeWithProjectRepository employeeWithProjectRepository;
     private final ProfileEmployeeRepository profileEmployeeRepository;
     private final ProjectRepository projectRepository;
     private final EmployeeWithProjectMapper employeeWithProjectMapper;
+    private final ProfileEmployeeMapper profileEmployeeMapper;
 
     @Override
     public EmployeeWithProjectDto addEmployeeToProject(Long projectId, Long employeeId, Optional<LocalDateTime> startOpt, Optional<LocalDateTime> endOpt) {
-        profileEmployeeRepository
+        ProfileEmployee profileEmployee = profileEmployeeRepository
                 .findById(employeeId)
                 .orElseThrow(() -> new ProfileEmployeeNotFoundException("Employee not found with id " + employeeId));
 
@@ -45,22 +51,20 @@ public class EmployeeWithProjectServiceImpl implements EmployeeWithProjectServic
         if (employeeWithProjectRepository.existsById(id)) {
             throw new HttpServerErrorException(
                     HttpStatus.CONFLICT,
-                    "Employee already assigned to project with id " + id
+                    "Employee (" + employeeId + ") already assigned to project with id " + projectId
             );
         }
 
-        LocalDateTime start = startOpt.orElse(project.getStartDate());
-        LocalDateTime end = endOpt.orElse(project.getEndDate());
 
-        EmployeeWithProjectDto employeeWithProjectDto = new EmployeeWithProjectDto(
-                new EmployeeProjectIdDto(employeeId, projectId),
-                start,
-                end
-        );
+        EmployeeWithProject entity = new EmployeeWithProject();
+        entity.setId(new EmployeeProjectId(employeeId, projectId));
+        entity.setProject(project);
+        entity.setProfileEmployee(profileEmployee);
+        entity.setWorkingStartDate(startOpt.orElse(project.getStartDate()));
+        entity.setWorkingEndDate(endOpt.orElse(project.getEndDate()));
+        employeeWithProjectRepository.save(entity);
 
-        employeeWithProjectRepository.save(employeeWithProjectMapper.toEntity(employeeWithProjectDto));
-
-        return employeeWithProjectDto;
+        return employeeWithProjectMapper.toDto(entity);
     }
 
     @Override
@@ -84,9 +88,12 @@ public class EmployeeWithProjectServiceImpl implements EmployeeWithProjectServic
                 .findById(projectId)
                 .orElseThrow(() -> new ProjectNotFoundException("Project not found with id " + projectId));
 
-        if(employeeWithProjectRepository.deleteByEmployee(projectId, employeeId).isEmpty()) {
+        EmployeeProjectId id = new EmployeeProjectId(employeeId, projectId);
+        if (!employeeWithProjectRepository.existsById(id)) {
             throw new EmployeeInProjectNotFoundException(projectId, employeeId);
         }
+
+        employeeWithProjectRepository.deleteByEmployee(projectId, employeeId);
     }
 
     @Override
@@ -94,7 +101,8 @@ public class EmployeeWithProjectServiceImpl implements EmployeeWithProjectServic
         projectRepository
                 .findById(projectId)
                 .orElseThrow(() -> new ProjectNotFoundException("Project not found with id " + projectId));
-        return employeeWithProjectRepository.getProfileEmployeeByProjectId(projectId);
+        return employeeWithProjectRepository.getProfileEmployeeByProjectId(projectId)
+                .stream().map(profileEmployeeMapper::toDto).toList();
     }
 
 
