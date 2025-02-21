@@ -10,5 +10,5 @@ public interface ProjectService {
 
     ProjectDto getProjectById(Long id);
 
-    List<ProjectDto> getProjects();
+    List<ProjectDto> listProject();
 }

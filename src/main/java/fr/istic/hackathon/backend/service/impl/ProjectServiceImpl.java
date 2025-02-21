@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -54,10 +55,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public List<ProjectDto> getProjects() {
-        return projectRepository.findAll()
-                .stream()
-                .map(projectMapper::toDto)
-                .toList();
+    public List<ProjectDto> listProject() {
+        return projectRepository.findAll().stream().map(projectMapper::toDto).collect(Collectors.toList());
     }
 }
