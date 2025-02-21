@@ -36,11 +36,7 @@ public class ProfileEmployee {
             inverseJoinColumns = @JoinColumn(name = "fk_id_project"))
     private Set<Project> projects;
 
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "employee_with_skill",
             joinColumns = @JoinColumn(name = "fk_id_profile_employee"),

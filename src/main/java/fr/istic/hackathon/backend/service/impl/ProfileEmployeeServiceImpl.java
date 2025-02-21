@@ -17,6 +17,7 @@ import fr.istic.hackathon.backend.repository.SkillRepository;
 import fr.istic.hackathon.backend.repository.specification.ProfileEmployeeSpecification;
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;
 import fr.istic.hackathon.backend.service.util.PageUtils;
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
@@ -47,6 +48,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     }
 
     @Override
+    @org.springframework.transaction.annotation.Transactional
     public ProfileEmployeeDto createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
         Objects.requireNonNull(profileEmployeeDto, "ProfileEmployeeDto ne peut pas être null");
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
@@ -123,7 +125,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         // Création de la spécification basée sur les critères de filtrage
         Specification<ProfileEmployee> spec = Specification.where(ProfileEmployeeSpecification.hasExperience(experience))
                 .and(ProfileEmployeeSpecification.hasAvailability(startDate, endDate))
-                .and(ProfileEmployeeSpecification.hasSkills(skills));
+                .and(ProfileEmployeeSpecification.hasAllSkills(skills));
 
         // Récupérer la page d'employés filtrés
         Page<ProfileEmployee> employeePage = profileEmployeeRepository.findAll(spec, pageable);
