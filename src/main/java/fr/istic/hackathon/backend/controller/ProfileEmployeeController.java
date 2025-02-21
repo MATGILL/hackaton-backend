@@ -3,6 +3,10 @@ package fr.istic.hackathon.backend.controller;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.service.CvService;
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.web.bind.annotation.*;
@@ -20,12 +24,14 @@ import java.io.InputStream;
 
 @RestController
 @AllArgsConstructor
+@Tag(name = "Employee profile")
 @RequestMapping("/api/v1")
 public class ProfileEmployeeController {
 
     private final ProfileEmployeeService profileEmployeeService;
     private final CvService cvService;
 
+    @Operation(summary = "Get employee profile by id")
     @GetMapping(value = "/profile-employee/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ProfileEmployeeDto> getProfileEmployeeById(@PathVariable Long id) {
         return ResponseEntity.ok(profileEmployeeService.getProfileEmployeeById(id));
@@ -37,6 +43,7 @@ public class ProfileEmployeeController {
      * @param profileEmployeeDto le DTO de l'employé à créer
      * @return le DTO de l'employé créé
      */
+    @Operation(summary = "Create employee profile")
     @PostMapping(value = "/profile-employee", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<ProfileEmployeeDto> createEmployee(
@@ -54,6 +61,7 @@ public class ProfileEmployeeController {
      * @param orderBy     ordre de tri (ascendant ou descendant)
      * @return un EmployeePageDTO contenant la liste des employés et la page max
      */
+    @Operation(summary = "List employee profile")
     @GetMapping(value = "/profile-employees", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
@@ -68,12 +76,20 @@ public class ProfileEmployeeController {
     }
 
 
-    @PutMapping(
+    @Operation(summary = "Upload CV")
+    @RequestMapping(
+            method = RequestMethod.PUT,
             value = "/profile-employee/{id}/cv",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
+    @ApiResponse(responseCode = "200", description = "Upload succeed.", content = { @Content(mediaType = "application/json")})
+    @ApiResponse(responseCode = "413", description = "File size must be < 10 MB.")
     public void uploadCV(@PathVariable Long id,  @RequestParam("file") MultipartFile file) {
-        InputStream stream = null;
+        if(file.getSize() > 10000000){
+            throw new HttpServerErrorException(HttpStatus.PAYLOAD_TOO_LARGE);
+        }
+
+        InputStream stream;
         try {
             stream = file.getInputStream();
         } catch (IOException e) {
@@ -83,11 +99,14 @@ public class ProfileEmployeeController {
         cvService.uploadCV(id.toString(), stream, mediaType);
     }
 
-
-    @GetMapping(
+    @Operation(summary = "Download CV")
+    @RequestMapping(
+            method = RequestMethod.GET,
             value = "/profile-employee/{id}/cv",
-            produces = MediaType.APPLICATION_PDF_VALUE
+            name = "Download CV"
     )
+    @ApiResponse(responseCode = "200", description = "Download succeed.", content = { @Content(mediaType = MediaType.APPLICATION_PDF_VALUE)})
+    @ApiResponse(responseCode = "404", description = "CV not found.")
     public ResponseEntity<InputStreamResource> downloadCV(@PathVariable Long id) {
         InputStreamResource stream = new InputStreamResource(cvService.downloadCV(id.toString()));
         return ResponseEntity.ok()

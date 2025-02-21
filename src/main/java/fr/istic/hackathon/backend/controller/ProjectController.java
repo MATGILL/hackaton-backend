@@ -2,6 +2,8 @@ package fr.istic.hackathon.backend.controller;
 
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.service.ProjectService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -11,11 +13,13 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @AllArgsConstructor
+@Tag(name = "Project")
 @RequestMapping("/api/v1")
 public class ProjectController {
 
     private final ProjectService projectService;
 
+    @Operation(summary = "Create project")
     @PostMapping(value = "/project",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
@@ -24,6 +28,7 @@ public class ProjectController {
         return new ResponseEntity<>(projectService.createProject(projectDto), HttpStatus.CREATED);
     }
 
+    @Operation(summary = "Get project by id")
     @GetMapping(value = "/project/{id}",
             produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('CTO')")
