@@ -19,47 +19,21 @@ public class OpenAPISecurityConfig {
     @Value("${keycloak.realm}")
     private String realm;
 
-    @Value("${keycloak.client-id}")
-    private String clientId;
-
-    @Value("${keycloak.client-secret}")
-    private String clientSecret;
-
-    private static final String OAUTH_SCHEME_NAME = "my_oAuth_security_schema";
+    private static final String BEARER_AUTH_SCHEME = "bearerAuth";
 
     @Bean
     public OpenAPI openAPI() {
         return new OpenAPI()
                 .components(new Components()
-                        .addSecuritySchemes(OAUTH_SCHEME_NAME, createOAuthScheme()))
-                .addSecurityItem(new SecurityRequirement().addList(OAUTH_SCHEME_NAME))
+                        .addSecuritySchemes(BEARER_AUTH_SCHEME,
+                                new SecurityScheme()
+                                        .type(SecurityScheme.Type.HTTP)
+                                        .scheme("bearer")
+                                        .bearerFormat("JWT")))
+                .addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH_SCHEME))
                 .info(new Info()
                         .title("Todos Management Service")
                         .description("A service providing todos.")
                         .version("1.0"));
-    }
-
-    private SecurityScheme createOAuthScheme() {
-        OAuthFlows flows = createOAuthFlows();
-        return new SecurityScheme()
-                .type(SecurityScheme.Type.OAUTH2)
-                .flows(flows)
-                // These extensions include your client credentials.
-                // Use with caution—client secrets should be kept confidential.
-                .extensions(Map.of(
-                        "x-client-id", clientId,
-                        "x-client-secret", clientSecret
-                ));
-    }
-
-    private OAuthFlows createOAuthFlows() {
-        OAuthFlow flow = createAuthorizationCodeFlow();
-        return new OAuthFlows().authorizationCode(flow);
-    }
-
-    private OAuthFlow createAuthorizationCodeFlow() {
-        return new OAuthFlow()
-                .authorizationUrl(authServerUrl + "/realms/" + realm + "/protocol/openid-connect/auth")
-                .tokenUrl(authServerUrl + "/realms/" + realm + "/protocol/openid-connect/token");
     }
 }
