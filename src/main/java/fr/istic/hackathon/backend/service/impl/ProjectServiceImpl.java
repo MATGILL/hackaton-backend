@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -50,5 +51,13 @@ public class ProjectServiceImpl implements ProjectService {
         Project project = projectRepository.findById(id)
                 .orElseThrow(() -> new ProjectNotFoundException("Project not found with id " + id));
         return projectMapper.toDto(project);
+    }
+
+    @Override
+    public List<ProjectDto> getProjects() {
+        return projectRepository.findAll()
+                .stream()
+                .map(projectMapper::toDto)
+                .toList();
     }
 }
