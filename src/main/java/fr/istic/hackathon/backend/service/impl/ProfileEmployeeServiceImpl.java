@@ -18,7 +18,6 @@ import fr.istic.hackathon.backend.repository.specification.ProfileEmployeeSpecif
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;
 import fr.istic.hackathon.backend.service.util.PageUtils;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.springframework.data.domain.Page;
@@ -27,6 +26,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -48,7 +48,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     }
 
     @Override
-    @org.springframework.transaction.annotation.Transactional
+    @Transactional
     public ProfileEmployeeDto createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
         Objects.requireNonNull(profileEmployeeDto, "ProfileEmployeeDto ne peut pas être null");
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())

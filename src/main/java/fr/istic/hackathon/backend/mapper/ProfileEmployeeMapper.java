@@ -35,8 +35,8 @@ public interface ProfileEmployeeMapper {
 
 
     @Named("mapSkills")
-    default List<String> mapSkills(List<Skill> keywords) {
-        return keywords != null ? keywords.stream().map(Skill::getKeyword).collect(Collectors.toList()) : List.of();
+    default List<String> mapSkills(List<Skill> skills) {
+        return skills != null ? skills.stream().map(Skill::getKeyword).collect(Collectors.toList()) : List.of();
     }
 
 }
