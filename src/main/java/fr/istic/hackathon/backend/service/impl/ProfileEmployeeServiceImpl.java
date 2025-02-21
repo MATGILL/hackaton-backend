@@ -106,7 +106,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
                     return profileEmployeeMapper.toDto(employee, keywords);
                 }).toList();
 
-        return new EmployeePageDto(listDto, pageResult.getTotalPages());
+        return new EmployeePageDto(listDto, pageResult.getTotalElements());
     }
 
     @Override
@@ -139,7 +139,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
                 .collect(Collectors.toList());
 
         // Retourner un EmployeePageDto avec la liste des employés et le nombre maximal de pages
-        return new EmployeePageDto(employees, employeePage.getTotalPages());
+        return new EmployeePageDto(employees, employeePage.getTotalElements());
     }
 
 
