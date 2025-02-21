@@ -20,3 +20,16 @@ dans l'onglet connection :
 - `Password`:admin
 
 > En développement on utilisera la configuration du `application-dev.properties`. Pour se faire il faut se rendre dans "edit run configuration" et dans la case `active profile` retré : dev. 
+
+Pour avoir l'access token : 
+
+[generate_user.bash](generate_user.bash)
+
+`````bash
+curl -X POST "http://localhost:8089/realms/hackathon/protocol/openid-connect/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "client_id=backend" \
+  -d "username=admin-cto" \
+  -d "password=admin" \
+  -d "grant_type=password"
+  `````
