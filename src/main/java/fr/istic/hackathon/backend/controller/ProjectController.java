@@ -5,6 +5,7 @@ import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.service.EmployeeWithProjectService;
 import fr.istic.hackathon.backend.service.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Nonnull;
 import lombok.AllArgsConstructor;
@@ -47,11 +48,12 @@ public class ProjectController {
     @Operation(summary = "Assign a employee to a project")
     @PostMapping("/{projectId}/employees/{employeeId}/")
     @PreAuthorize("hasRole('CTO')")
+    @ApiResponse(responseCode = "409", description = "Employee already assign to this project.")
     public ResponseEntity<EmployeeWithProjectDto> createEmployeeWithProject(
             @PathVariable @Nonnull Long projectId,
             @PathVariable @Nonnull Long employeeId,
-            @RequestParam(required = false) LocalDateTime start,
-            @RequestParam(required = false) LocalDateTime end
+            @RequestParam(required = false, value = "Optional by default project start date") LocalDateTime start,
+            @RequestParam(required = false, value = "Optional by default project end date") LocalDateTime end
     ) {
 
         EmployeeWithProjectDto dto = employeeWithProjectService.addEmployeeToProject(
@@ -69,6 +71,7 @@ public class ProjectController {
             method = RequestMethod.DELETE,
             value = "/{projectId}/employees/{employeeId}/"
     )
+    @ApiResponse(responseCode = "404", description = "Employee not assigned to this project.")
     @PreAuthorize("hasRole('CTO')")
     public void removeEmployeeWithProject(
             @PathVariable @Nonnull Long projectId,
