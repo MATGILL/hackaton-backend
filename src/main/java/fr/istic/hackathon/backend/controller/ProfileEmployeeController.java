@@ -38,6 +38,7 @@ public class ProfileEmployeeController {
 
     @Operation(summary = "Get employee profile by id")
     @GetMapping(value = "/profile-employee/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
     public ResponseEntity<ProfileEmployeeDto> getProfileEmployeeById(@PathVariable Long id) {
         return ResponseEntity.ok(profileEmployeeService.getProfileEmployeeById(id));
     }
@@ -68,6 +69,7 @@ public class ProfileEmployeeController {
      */
     @Operation(summary = "List employee profile")
     @GetMapping(value = "/profile-employees", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('HR')")
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
             @RequestParam int itemPerPage,
@@ -118,6 +120,7 @@ public class ProfileEmployeeController {
     )
     @ApiResponse(responseCode = "200", description = "Upload succeed.", content = { @Content(mediaType = "application/json")})
     @ApiResponse(responseCode = "413", description = "File size must be < 10 MB.")
+    @PreAuthorize("hasRole('HR')")
     public void uploadCV(@PathVariable Long id,  @RequestParam("file") MultipartFile file) {
         if(file.getSize() > 10000000){
             throw new HttpServerErrorException(HttpStatus.PAYLOAD_TOO_LARGE);
@@ -141,6 +144,7 @@ public class ProfileEmployeeController {
     )
     @ApiResponse(responseCode = "200", description = "Download succeed.", content = { @Content(mediaType = MediaType.APPLICATION_PDF_VALUE)})
     @ApiResponse(responseCode = "404", description = "CV not found.")
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
     public ResponseEntity<InputStreamResource> downloadCV(@PathVariable Long id) {
         InputStreamResource stream = new InputStreamResource(cvService.downloadCV(id.toString()));
         return ResponseEntity.ok()
