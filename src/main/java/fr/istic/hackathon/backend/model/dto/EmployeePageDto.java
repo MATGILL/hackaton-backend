@@ -4,6 +4,6 @@ import java.util.List;
 
 public record EmployeePageDto(
         List<ProfileEmployeeDto> employees,
-        int maxPage
+        Long totalElements
 ) {
 }
