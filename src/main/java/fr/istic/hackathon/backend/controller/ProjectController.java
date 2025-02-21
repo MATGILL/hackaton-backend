@@ -1,6 +1,7 @@
 package fr.istic.hackathon.backend.controller;
 
 import fr.istic.hackathon.backend.model.dto.EmployeeWithProjectDto;
+import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.service.EmployeeWithProjectService;
 import fr.istic.hackathon.backend.service.ProjectService;
@@ -16,6 +17,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -37,9 +39,38 @@ public class ProjectController {
         return new ResponseEntity<>(projectService.createProject(projectDto), HttpStatus.CREATED);
     }
 
+    @Operation(summary = "List projects")
+    @RequestMapping(
+            value = "/",
+            method = RequestMethod.GET,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    @PreAuthorize("hasRole('CTO')")
+    public ResponseEntity<List<ProjectDto>> listProjects() {
+        return new ResponseEntity<>(projectService.listProject(), HttpStatus.CREATED);
+    }
+
+    @Operation(summary = "List employee in project")
+    @RequestMapping(
+            method = RequestMethod.GET,
+            value = "/{projectId}/employees/"
+    )
+    @PreAuthorize("hasRole('CTO')")
+    public ResponseEntity<List<ProfileEmployeeDto>> listEmployeeInProject(
+            @PathVariable @Nonnull Long projectId
+    ) {
+        return new ResponseEntity<>(
+                employeeWithProjectService.listEmployeeInProject(projectId),
+                HttpStatus.OK
+        );
+    }
+
+
     @Operation(summary = "Get project by id")
-    @GetMapping(value = "/{id}",
-            produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(
+            value = "/{id}",
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
     @PreAuthorize("hasRole('CTO')")
     public ResponseEntity<ProjectDto> getProjectById(@PathVariable Long id) {
         return ResponseEntity.ok(projectService.getProjectById(id));
