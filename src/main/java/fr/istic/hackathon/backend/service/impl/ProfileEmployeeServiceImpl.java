@@ -1,50 +1,55 @@
 package fr.istic.hackathon.backend.service.impl;
 
+import fr.istic.hackathon.backend.exception.PaginationException;
 import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
-import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
-import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
-import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
-import fr.istic.hackathon.backend.service.ProfileEmployeeService;
-import jakarta.transaction.Transactional;
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Service;
-
 import fr.istic.hackathon.backend.exception.SiteNotFoundException;
 import fr.istic.hackathon.backend.exception.SkillNotFoundException;
+import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
+import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
+import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.SiteRepository;
 import fr.istic.hackathon.backend.repository.SkillRepository;
+import fr.istic.hackathon.backend.repository.specification.ProfileEmployeeSpecification;
+import fr.istic.hackathon.backend.service.ProfileEmployeeService;
 import fr.istic.hackathon.backend.service.util.PageUtils;
+import jakarta.persistence.EntityManager;
+import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
 public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
 
     private final ProfileEmployeeRepository profileEmployeeRepository;
-    private SkillRepository skillRepository;
-    private SiteRepository siteRepository;
-    private ProfileEmployeeMapper profileEmployeeMapper;
+    private final SkillRepository skillRepository;
+    private final SiteRepository siteRepository;
+    private final ProfileEmployeeMapper profileEmployeeMapper;
 
     @Override
     public ProfileEmployeeDto getProfileEmployeeById(Long id) {
         return profileEmployeeRepository.getDtoById(id).orElseThrow(() -> new ProfileEmployeeNotFoundException("No profile employee found with is " + id));
-
     }
 
-
     @Override
-    public void createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
+    @Transactional
+    public ProfileEmployeeDto createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
         Objects.requireNonNull(profileEmployeeDto, "ProfileEmployeeDto ne peut pas être null");
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour le nom: " + profileEmployeeDto.siteName()));
@@ -65,19 +70,19 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
             }
         }
 
-        ProfileEmployee profileEmployee = new ProfileEmployee();
-        profileEmployee.setFirstName(profileEmployeeDto.firstName());
-        profileEmployee.setLastName(profileEmployeeDto.lastName());
-        profileEmployee.setMail(profileEmployeeDto.mail());
-        profileEmployee.setExperienceYears(profileEmployeeDto.experienceYears());
-        profileEmployee.setSite(site);
-        profileEmployee.setSkills(skills);
-        profileEmployeeRepository.save(profileEmployee);
+        ProfileEmployee profile = profileEmployeeMapper.toEntity(profileEmployeeDto, site, skills);
+        ProfileEmployee saveProfile = profileEmployeeRepository.save(profile);
+        return profileEmployeeMapper.toDto(saveProfile);
     }
 
     @Override
     @Transactional
     public EmployeePageDto findAllEmployees(int pageNo, int itemPerPage, String fullName, String orderBy) {
+
+        if (pageNo < 0 || itemPerPage <= 0) {
+            throw new PaginationException("Invalid pagination parameters: pageNo should be >= 0 and itemPerPage should be > 0");
+        }
+
         Sort sort = orderBy.equalsIgnoreCase("desc")
                 ? Sort.by("firstName").descending()
                 : Sort.by("firstName").ascending();
@@ -95,12 +100,47 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
             pageResult = profileEmployeeRepository.findEmployeePageDtoByFullName(trimmedName, pageable);
         }
 
-        // ⚡ Utilisation de MapStruct pour le mapping propre
         List<ProfileEmployeeDto> listDto = pageResult.getContent().stream()
-                .map(profileEmployeeMapper::toDto)
-                .toList();
+                .map(employee -> {
+                    List<String> keywords = skillRepository.findSkillByEmployeeId(employee.getId());
+                    return profileEmployeeMapper.toDto(employee, keywords);
+                }).toList();
 
         return new EmployeePageDto(listDto, pageResult.getTotalPages());
     }
+
+    @Override
+    @Transactional
+    public EmployeePageDto findFilteredProfiles(List<Long> skills, ExperienceType experience,
+                                                LocalDateTime startDate, LocalDateTime endDate,
+                                                int pageNo, int itemPerPage) {
+        if (pageNo < 0 || itemPerPage <= 0) {
+            throw new PaginationException("Invalid pagination parameters: pageNo should be >= 0 and itemPerPage should be > 0");
+        }
+
+        // Créer un Pageable à partir des paramètres pageNo et itemPerPage
+        Pageable pageable = PageRequest.of(pageNo, itemPerPage);
+
+
+        // Création de la spécification basée sur les critères de filtrage
+        Specification<ProfileEmployee> spec = Specification.where(ProfileEmployeeSpecification.hasExperience(experience))
+                .and(ProfileEmployeeSpecification.hasAvailability(startDate, endDate))
+                .and(ProfileEmployeeSpecification.hasAllSkills(skills));
+
+        // Récupérer la page d'employés filtrés
+        Page<ProfileEmployee> employeePage = profileEmployeeRepository.findAll(spec, pageable);
+
+        // Mapper chaque employé en DTO, avec les compétences associées
+        List<ProfileEmployeeDto> employees = employeePage.getContent().stream()
+                .map(employee -> {
+                    List<String> keywords = skillRepository.findSkillByEmployeeId(employee.getId());
+                    return profileEmployeeMapper.toDto(employee, keywords);
+                })
+                .collect(Collectors.toList());
+
+        // Retourner un EmployeePageDto avec la liste des employés et le nombre maximal de pages
+        return new EmployeePageDto(employees, employeePage.getTotalPages());
+    }
+
 
 }

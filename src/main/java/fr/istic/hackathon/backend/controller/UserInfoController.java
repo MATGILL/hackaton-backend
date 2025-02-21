@@ -1,6 +1,8 @@
 package fr.istic.hackathon.backend.controller;
 
 import fr.istic.hackathon.backend.model.dto.UserInfoDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -16,11 +18,13 @@ import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/user-info/")
+@Tag(name = "User information")
 @AllArgsConstructor
 public class UserInfoController {
 
     private final Logger logger = Logger.getLogger(UserInfoController.class.getName());
 
+    @Operation(summary = "Token user information")
     @RequestMapping(
             method = RequestMethod.GET,
             produces = MediaType.APPLICATION_JSON_VALUE

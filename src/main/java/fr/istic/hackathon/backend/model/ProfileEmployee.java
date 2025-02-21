@@ -7,6 +7,7 @@ import org.hibernate.proxy.HibernateProxy;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -28,11 +29,14 @@ public class ProfileEmployee {
     @Column(name = "mail", nullable = false)
     private String mail;
 
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "employee_with_project",
+            joinColumns = @JoinColumn(name = "fk_id_profile_employee"),
+            inverseJoinColumns = @JoinColumn(name = "fk_id_project"))
+    private Set<Project> projects;
+
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "employee_with_skill",
             joinColumns = @JoinColumn(name = "fk_id_profile_employee"),
