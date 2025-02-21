@@ -211,5 +211,21 @@
         </loadData>
     </changeSet>
 
+    <changeSet id="5" author="mathis" context="dev">
+        <sql dbms="postgresql">
+            SELECT setval('seq_profile_employee', (SELECT MAX(id_profile_employee) FROM profile_employee));
+        </sql>
+    </changeSet>
+
+    <changeSet id="6" author="mathis" context="dev">
+        <sql dbms="postgresql">
+            SELECT setval('seq_project', (SELECT MAX(id_project) FROM project));
+            SELECT setval('seq_site', (SELECT MAX(id_site) FROM site));
+            SELECT setval('seq_skill', (SELECT MAX(id_skill) FROM skill));
+            SELECT setval('seq_template_query_profile', (SELECT MAX(id_template_query_profile) FROM template_query_profile));
+        </sql>
+    </changeSet>
 
 </databaseChangeLog>
+
+
