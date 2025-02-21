@@ -3,8 +3,8 @@ FROM openjdk:21-bookworm AS builder
 WORKDIR /app
 COPY . /app
 
-RUN apt update\
-    && apt install --no-install-recommends -y maven\
+RUN apt-get update\
+    && apt-get install --no-install-recommends -y maven=3.8.7-1\
     && rm -rf /var/lib/apt/lists/*\
     && mvn package -DskipTests
 
