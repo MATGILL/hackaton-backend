@@ -28,11 +28,7 @@ public class ProfileEmployee {
     @Column(name = "mail", nullable = false)
     private String mail;
 
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "employee_with_skill",
             joinColumns = @JoinColumn(name = "fk_id_profile_employee"),
