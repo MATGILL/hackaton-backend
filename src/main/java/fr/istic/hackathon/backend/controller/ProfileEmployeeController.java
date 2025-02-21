@@ -6,6 +6,7 @@ import fr.istic.hackathon.backend.service.ProfileEmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.web.bind.annotation.*;
@@ -23,12 +24,14 @@ import java.io.InputStream;
 
 @RestController
 @AllArgsConstructor
+@Tag(name = "Employee profile")
 @RequestMapping("/api/v1")
 public class ProfileEmployeeController {
 
     private final ProfileEmployeeService profileEmployeeService;
     private final CvService cvService;
 
+    @Operation(summary = "Get employee profile by id")
     @GetMapping(value = "/profile-employee/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ProfileEmployeeDto> getProfileEmployeeById(@PathVariable Long id) {
         return ResponseEntity.ok(profileEmployeeService.getProfileEmployeeById(id));
@@ -40,6 +43,7 @@ public class ProfileEmployeeController {
      * @param profileEmployeeDto le DTO de l'employé à créer
      * @return le DTO de l'employé créé
      */
+    @Operation(summary = "Create employee profile")
     @PostMapping(value = "/profile-employee", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('HR')")
     public ResponseEntity<ProfileEmployeeDto> createEmployee(
@@ -57,6 +61,7 @@ public class ProfileEmployeeController {
      * @param orderBy     ordre de tri (ascendant ou descendant)
      * @return un EmployeePageDTO contenant la liste des employés et la page max
      */
+    @Operation(summary = "List employee profile")
     @GetMapping(value = "/profile-employees", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
@@ -71,7 +76,7 @@ public class ProfileEmployeeController {
     }
 
 
-    @Operation(summary = "Upload CV.")
+    @Operation(summary = "Upload CV")
     @RequestMapping(
             method = RequestMethod.PUT,
             value = "/profile-employee/{id}/cv",
@@ -94,7 +99,7 @@ public class ProfileEmployeeController {
         cvService.uploadCV(id.toString(), stream, mediaType);
     }
 
-    @Operation(summary = "Download CV.")
+    @Operation(summary = "Download CV")
     @RequestMapping(
             method = RequestMethod.GET,
             value = "/profile-employee/{id}/cv",
