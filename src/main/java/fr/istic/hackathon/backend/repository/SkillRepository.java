@@ -13,4 +13,10 @@ public interface SkillRepository extends JpaRepository<Skill, Long> {
             where s.keyword in :keywords
             """)
     List<Skill> findSkillsByKeywords(@Param("keywords") List<String> keywords);
+
+    @Query(value = "SELECT s.keyword FROM skill s " +
+            "JOIN employee_with_skill ews ON s.id_skill = ews.fk_id_skill " +
+            "WHERE ews.fk_id_profile_employee = :employeeId", nativeQuery = true)
+    List<String> findSkillByEmployeeId(@Param("employeeId") Long employeeId);
+
 }
