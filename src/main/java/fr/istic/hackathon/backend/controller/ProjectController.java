@@ -11,6 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @AllArgsConstructor
 @Tag(name = "Project")
@@ -34,5 +36,13 @@ public class ProjectController {
     @PreAuthorize("hasRole('CTO')")
     public ResponseEntity<ProjectDto> getProjectById(@PathVariable Long id) {
         return ResponseEntity.ok(projectService.getProjectById(id));
+    }
+
+    @Operation(summary = "Get all projects")
+    @GetMapping(value = "/projects",
+            produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CTO')")
+    public ResponseEntity<List<ProjectDto>> getProjects() {
+        return ResponseEntity.ok(projectService.getProjects());
     }
 }
