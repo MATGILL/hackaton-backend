@@ -34,3 +34,4 @@ build/
 
 ### Docker
 volumes/*
+!volumes/keycloak-import

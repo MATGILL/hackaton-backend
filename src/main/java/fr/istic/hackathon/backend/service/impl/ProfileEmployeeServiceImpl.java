@@ -37,19 +37,17 @@ import java.util.stream.Collectors;
 public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
 
     private final ProfileEmployeeRepository profileEmployeeRepository;
-    private SkillRepository skillRepository;
-    private SiteRepository siteRepository;
-    private ProfileEmployeeMapper profileEmployeeMapper;
+    private final SkillRepository skillRepository;
+    private final SiteRepository siteRepository;
+    private final ProfileEmployeeMapper profileEmployeeMapper;
 
     @Override
     public ProfileEmployeeDto getProfileEmployeeById(Long id) {
         return profileEmployeeRepository.getDtoById(id).orElseThrow(() -> new ProfileEmployeeNotFoundException("No profile employee found with is " + id));
-
     }
 
-
     @Override
-    public void createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
+    public ProfileEmployeeDto createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
         Objects.requireNonNull(profileEmployeeDto, "ProfileEmployeeDto ne peut pas être null");
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour le nom: " + profileEmployeeDto.siteName()));
@@ -70,14 +68,9 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
             }
         }
 
-        ProfileEmployee profileEmployee = new ProfileEmployee();
-        profileEmployee.setFirstName(profileEmployeeDto.firstName());
-        profileEmployee.setLastName(profileEmployeeDto.lastName());
-        profileEmployee.setMail(profileEmployeeDto.mail());
-        profileEmployee.setExperienceYears(profileEmployeeDto.experienceYears());
-        profileEmployee.setSite(site);
-        profileEmployee.setSkills(skills);
-        profileEmployeeRepository.save(profileEmployee);
+        ProfileEmployee profile = profileEmployeeMapper.toEntity(profileEmployeeDto, site, skills);
+        ProfileEmployee saveProfile = profileEmployeeRepository.save(profile);
+        return profileEmployeeMapper.toDto(saveProfile);
     }
 
     @Override
