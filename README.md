@@ -1,5 +1,13 @@
 # Documentation du projet
 
+Pour lancer le back :
+
+```bash
+docker compose up
+```
+
+Puis lancer l'application avec la configuration dev.
+
 ## Postgres
 
 Pour lancer la base de donnée placez-vous à la racine du projet et taper la commande : 
