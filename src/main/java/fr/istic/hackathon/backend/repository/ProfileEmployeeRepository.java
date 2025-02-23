@@ -1,14 +1,19 @@
 package fr.istic.hackathon.backend.repository;
 
 import fr.istic.hackathon.backend.model.ProfileEmployee;
+import fr.istic.hackathon.backend.model.Project;
+import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.repository.custom.CustomProfileEmployeeRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public interface ProfileEmployeeRepository extends JpaRepository<ProfileEmployee, Long>, CustomProfileEmployeeRepository, JpaSpecificationExecutor<ProfileEmployee> {
@@ -36,4 +41,12 @@ public interface ProfileEmployeeRepository extends JpaRepository<ProfileEmployee
             @Param("lastname") String lastname,
             Pageable pageable);
 
+
+    @Modifying
+    @Query("""
+            SELECT p
+            FROM EmployeeWithProject e RIGHT JOIN FETCH Project p ON e.id.projectId = p.id
+            WHERE e.id.profileEmployeeId = :employeeId
+            """)
+    List<Project> getProjectByProfileEmployeeId(@Param("employeeId") Long employeeId);
 }

@@ -5,19 +5,20 @@ import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
 import fr.istic.hackathon.backend.exception.SiteNotFoundException;
 import fr.istic.hackathon.backend.exception.SkillNotFoundException;
 import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
+import fr.istic.hackathon.backend.mapper.ProjectMapper;
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.SiteRepository;
 import fr.istic.hackathon.backend.repository.SkillRepository;
 import fr.istic.hackathon.backend.repository.specification.ProfileEmployeeSpecification;
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;
 import fr.istic.hackathon.backend.service.util.PageUtils;
-import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.springframework.data.domain.Page;
@@ -41,6 +42,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     private final SkillRepository skillRepository;
     private final SiteRepository siteRepository;
     private final ProfileEmployeeMapper profileEmployeeMapper;
+    private final ProjectMapper projectMapper;
 
     @Override
     public ProfileEmployeeDto getProfileEmployeeById(Long id) {
@@ -140,6 +142,18 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
 
         // Retourner un EmployeePageDto avec la liste des employés et le nombre maximal de pages
         return new EmployeePageDto(employees, employeePage.getTotalElements());
+    }
+
+    @Override
+    public List<ProjectDto> getProjectByEmployeeId(Long id) {
+        if(!profileEmployeeRepository.existsById(id)) {
+            throw new ProfileEmployeeNotFoundException("No profile employee found with is " + id);
+        }
+
+        return profileEmployeeRepository.getProjectByProfileEmployeeId(id)
+                .stream()
+                .map(projectMapper::toDto)
+                .toList();
     }
 
 

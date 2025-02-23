@@ -4,6 +4,7 @@ import fr.istic.hackathon.backend.exception.PaginationException;
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.service.CvService;
 import fr.istic.hackathon.backend.service.ProfileEmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -150,5 +151,19 @@ public class ProfileEmployeeController {
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(stream);
+    }
+
+
+    @Operation(summary = "List employee projects")
+    @RequestMapping(
+            method = RequestMethod.GET,
+            value = "/profile-employee/{id}/projects",
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    @ApiResponse(responseCode = "200", description = "Operation succeed.")
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
+    public ResponseEntity<List<ProjectDto>> listEmployeeProject(@PathVariable Long id) {
+        List<ProjectDto> result = profileEmployeeService.getProjectByEmployeeId(id);
+        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }
