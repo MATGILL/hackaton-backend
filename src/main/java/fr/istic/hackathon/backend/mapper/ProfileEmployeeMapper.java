@@ -16,11 +16,11 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface ProfileEmployeeMapper {
 
-    @Mapping(target = "siteName", source = "site.name")
+    @Mapping(target = "siteDto", source = "site")
     @Mapping(target = "skillDtos", expression = "java(skillsDto)")
     ProfileEmployeeDto toDto(ProfileEmployee profileEmployee, @Context List<SkillDto> skillsDto);
 
-    @Mapping(target = "siteName", source = "site.name")
+    @Mapping(target = "siteDto", source = "site")
     @Mapping(target = "skillDtos", source = "skills", qualifiedByName = "mapSkills")
     ProfileEmployeeDto toDto(ProfileEmployee profileEmployee);
 

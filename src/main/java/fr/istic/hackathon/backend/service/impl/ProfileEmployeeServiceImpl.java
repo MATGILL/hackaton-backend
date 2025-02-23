@@ -53,8 +53,13 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     @Transactional
     public ProfileEmployeeDto createProfileEmployee(@NonNull ProfileEmployeeDto profileEmployeeDto) {
         Objects.requireNonNull(profileEmployeeDto, "ProfileEmployeeDto ne peut pas être null");
-        Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
-                .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour le nom: " + profileEmployeeDto.siteName()));
+        Site site = siteRepository.findById(profileEmployeeDto.siteDto().id())
+                .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour l'id: " + profileEmployeeDto.siteDto().name()));
+
+        if(!Objects.equals(profileEmployeeDto.siteDto().name(), site.getName())){
+            throw new SiteDataMismatchException("Différence détectée pour le site avec ID " + site.getId() +
+                    ": valeur reçue = " + profileEmployeeDto.siteDto().name() + ", valeur stockée = " + site.getName());
+        }
 
         List<Skill> skills = profileEmployeeDto.skillDtos().stream().map(skillMapper::toEntity).collect(Collectors.toList());
         skills.forEach(skill -> {
