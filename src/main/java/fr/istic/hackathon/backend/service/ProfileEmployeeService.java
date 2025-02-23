@@ -28,4 +28,6 @@ public interface ProfileEmployeeService {
 
 
     List<ProjectDto> getProjectByEmployeeId(Long id);
+
+    void deleteProfileEmployee(Long id);
 }

@@ -166,4 +166,14 @@ public class ProfileEmployeeController {
         List<ProjectDto> result = profileEmployeeService.getProjectByEmployeeId(id);
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
+
+    @Operation(summary = "Remove an existing ProfileEmployee")
+    @DeleteMapping(value = "/profile-employees/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ApiResponse(responseCode = "200", description = "Operation succeed.")
+    @ApiResponse(responseCode = "404", description = "ProfileEmployee Not Found.")
+    @PreAuthorize("hasRole('HR')")
+    public ResponseEntity<String> deleteProfileEmployee(@PathVariable Long id){
+        profileEmployeeService.deleteProfileEmployee(id);
+        return new ResponseEntity<>("Profile employée supprimé avec succès.", HttpStatus.OK);
+    }
 }

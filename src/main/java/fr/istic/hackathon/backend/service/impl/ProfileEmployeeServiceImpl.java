@@ -10,8 +10,8 @@ import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
-import fr.istic.hackathon.backend.model.dto.SkillDto;
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.SiteRepository;
 import fr.istic.hackathon.backend.repository.SkillRepository;
@@ -56,7 +56,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         Site site = siteRepository.findById(profileEmployeeDto.siteDto().id())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour l'id: " + profileEmployeeDto.siteDto().name()));
 
-        if(!Objects.equals(profileEmployeeDto.siteDto().name(), site.getName())){
+        if (!Objects.equals(profileEmployeeDto.siteDto().name(), site.getName())) {
             throw new SiteDataMismatchException("Différence détectée pour le site avec ID " + site.getId() +
                     ": valeur reçue = " + profileEmployeeDto.siteDto().name() + ", valeur stockée = " + site.getName());
         }
@@ -147,7 +147,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
 
     @Override
     public List<ProjectDto> getProjectByEmployeeId(Long id) {
-        if(!profileEmployeeRepository.existsById(id)) {
+        if (!profileEmployeeRepository.existsById(id)) {
             throw new ProfileEmployeeNotFoundException("No profile employee found with is " + id);
         }
 
@@ -157,5 +157,9 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
                 .toList();
     }
 
-
+    @Override
+    public void deleteProfileEmployee(Long id) {
+        profileEmployeeRepository.findById(id).orElseThrow(() -> new ProfileEmployeeNotFoundException("No profile employee found with is " + id));
+        profileEmployeeRepository.deleteById(id);
+    }
 }
