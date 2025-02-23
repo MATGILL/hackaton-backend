@@ -38,7 +38,7 @@ public class OpenAPISecurityConfig {
                                 This API is used to manage employee allocation on project,\s
                                 it designed for CTO and HR.
                                 
-                                It allow HR to create and manage employee profile,\s
+                                HR can create and manage employee profile, and\s
                                 CTO can search employee profile that match some requirements (i.e experience, skill, ...)\s
                                 and assign them to project for a given period of time.\s
                                 """
