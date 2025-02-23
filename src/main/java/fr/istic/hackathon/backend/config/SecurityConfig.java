@@ -28,34 +28,40 @@ import static fr.istic.hackathon.backend.BackendApplication.SPRING_PROFILES_ACTI
 public class SecurityConfig {
 
     private final Logger logger = Logger.getLogger(SecurityConfig.class.getName());
+
     @Value(SPRING_PROFILES_ACTIVE)
     private String activeProfile;
 
-
     @Bean
     SecurityFilterChain resourceServerSecurityFilterChain(HttpSecurity http) throws Exception {
-        configureCors(http)
-                .sessionManagement(sessions
-                        -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .csrf(AbstractHttpConfigurer::disable); // Stateless (no need protection against csrf)
+        http.cors(cors -> cors.configurationSource(apiConfigurationSource()));
 
-        // Configure jwt decoder
-        http.oauth2ResourceServer(oauth2Configurer
-                -> oauth2Configurer.jwt(jwtConfigurer
-                -> jwtConfigurer.jwtAuthenticationConverter(customJwtAuthenticationConverter())));
+        http.sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
-        // Authorization
+        http.csrf(AbstractHttpConfigurer::disable);
+
+        http.oauth2ResourceServer(oauth2Configurer ->
+                oauth2Configurer.jwt(jwtConfigurer ->
+                        jwtConfigurer.jwtAuthenticationConverter(customJwtAuthenticationConverter()))
+        );
+
         http.authorizeHttpRequests(requests -> {
-            final List<String> allowedPaths = Stream.of("*","/api/v1/**",
+            // Chemins autorisés sans authentification
+            final List<String> allowedPaths = Stream.of(
+                    "/api/v1/**",
                     "/actuator/**",
                     "/swagger-ui.html",
                     "/swagger-ui/**",
-                    "/v3/api-docs/**").collect(Collectors.toList());
+                    "/v3/api-docs/**"
+            ).collect(Collectors.toList());
 
+            // En dev, on autorise aussi /error
             if ("dev".equals(activeProfile)) {
-                allowedPaths.add("/error"); // in dev mode, we want to access to this path
+                allowedPaths.add("/error");
             }
 
+            requests
+                    .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll();
             requests.requestMatchers(allowedPaths.toArray(String[]::new)).permitAll();
             requests.anyRequest().denyAll();
         });
@@ -68,21 +74,19 @@ public class SecurityConfig {
         return new CustomJwtAuthenticationConverter();
     }
 
-    // disabling cors when using dev
-    private HttpSecurity configureCors(HttpSecurity http) throws Exception {
-        if ("dev".equals(activeProfile)) {
-            http.cors(cors -> cors.configurationSource(apiConfigurationSource()));
-        }
-        return http;
-    }
-
+    /**
+     * Configuration CORS : autorise toutes les origines (*)
+     * pour GET, POST, PUT, DELETE, OPTIONS, et en-têtes basiques.
+     * Si vous voulez restreindre à certaines origines, changez le setAllowedOriginPatterns.
+     */
     private CorsConfigurationSource apiConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOriginPatterns(List.of("*"));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
         configuration.setExposedHeaders(List.of("Location"));
         configuration.setAllowCredentials(true);
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
