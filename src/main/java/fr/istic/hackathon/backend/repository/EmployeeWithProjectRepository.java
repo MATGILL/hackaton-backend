@@ -22,7 +22,6 @@ public interface EmployeeWithProjectRepository extends JpaRepository<EmployeeWit
             """)
     void deleteByEmployee(@Param("projectId") Long projectId, @Param("employeeId") Long employeeId);
 
-    @Modifying
     @Query("""
             SELECT p
             FROM EmployeeWithProject e RIGHT JOIN FETCH ProfileEmployee p ON e.id.profileEmployeeId = p.id

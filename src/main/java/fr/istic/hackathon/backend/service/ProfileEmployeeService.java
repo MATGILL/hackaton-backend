@@ -3,6 +3,7 @@ package fr.istic.hackathon.backend.service;
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.ProjectDto;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,4 +25,7 @@ public interface ProfileEmployeeService {
     EmployeePageDto findFilteredProfiles(List<Long> skills, ExperienceType experience,
                                          LocalDateTime startDate, LocalDateTime endDate,
                                          int pageNo, int itemPerPage);
+
+
+    List<ProjectDto> getProjectByEmployeeId(Long id);
 }
