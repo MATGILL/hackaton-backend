@@ -17,7 +17,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @RestController
-@RequestMapping("/api/user-info/")
+@RequestMapping("/api/v1/user-info/")
 @Tag(name = "User information")
 @AllArgsConstructor
 public class UserInfoController {
