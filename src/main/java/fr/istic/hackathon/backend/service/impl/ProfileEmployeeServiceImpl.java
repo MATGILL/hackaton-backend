@@ -12,6 +12,7 @@ import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.SiteRepository;
@@ -56,7 +57,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour le nom: " + profileEmployeeDto.siteName()));
 
-        List<String> keywords = profileEmployeeDto.skillKeywords();
+        List<String> keywords = profileEmployeeDto.skillDtos().stream().map(SkillDto::keyword).collect(Collectors.toList());
         List<Skill> skills = skillRepository.findSkillsByKeywords(keywords);
 
         if (skills.size() != keywords.size()) {
@@ -104,7 +105,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
 
         List<ProfileEmployeeDto> listDto = pageResult.getContent().stream()
                 .map(employee -> {
-                    List<String> keywords = skillRepository.findSkillByEmployeeId(employee.getId());
+                    List<SkillDto> keywords = skillRepository.findSkillByEmployeeId(employee.getId());
                     return profileEmployeeMapper.toDto(employee, keywords);
                 }).toList();
 
@@ -135,7 +136,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         // Mapper chaque employé en DTO, avec les compétences associées
         List<ProfileEmployeeDto> employees = employeePage.getContent().stream()
                 .map(employee -> {
-                    List<String> keywords = skillRepository.findSkillByEmployeeId(employee.getId());
+                    List<SkillDto> keywords = skillRepository.findSkillByEmployeeId(employee.getId());
                     return profileEmployeeMapper.toDto(employee, keywords);
                 })
                 .collect(Collectors.toList());
