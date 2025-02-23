@@ -3,6 +3,7 @@ package fr.istic.hackathon.backend.controller;
 import fr.istic.hackathon.backend.exception.PaginationException;
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
+import fr.istic.hackathon.backend.model.dto.EmployeeWithProjectDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
 import fr.istic.hackathon.backend.service.CvService;
@@ -172,8 +173,8 @@ public class ProfileEmployeeController {
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
     @PreAuthorize("hasRole('HR') or hasRole('CTO')")
-    public ResponseEntity<List<ProjectDto>> listEmployeeProject(@PathVariable Long id) {
-        List<ProjectDto> result = profileEmployeeService.getProjectByEmployeeId(id);
+    public ResponseEntity<List<EmployeeWithProjectDto>> listEmployeeProject(@PathVariable Long id) {
+        List<EmployeeWithProjectDto> result = profileEmployeeService.getProjectByEmployeeId(id);
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }

@@ -2,6 +2,7 @@ package fr.istic.hackathon.backend.service;
 
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
+import fr.istic.hackathon.backend.model.dto.EmployeeWithProjectDto;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
 
@@ -28,5 +29,5 @@ public interface ProfileEmployeeService {
 
     ProfileEmployeeDto putProfileEmployee(Long id, ProfileEmployeeDto profileEmployeeDto);
 
-    List<ProjectDto> getProjectByEmployeeId(Long id);
+    List<EmployeeWithProjectDto> getProjectByEmployeeId(Long id);
 }
