@@ -39,6 +39,7 @@ public class ProfileEmployeeController {
 
     @Operation(summary = "Get employee profile by id")
     @GetMapping(value = "/profile-employee/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
     public ResponseEntity<ProfileEmployeeDto> getProfileEmployeeById(@PathVariable Long id) {
         return ResponseEntity.ok(profileEmployeeService.getProfileEmployeeById(id));
     }
