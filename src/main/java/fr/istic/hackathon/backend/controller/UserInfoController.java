@@ -29,8 +29,7 @@ public class UserInfoController {
             method = RequestMethod.GET,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
-    public UserInfoDto getUserInfo(Authentication authentication, JwtAuthenticationToken token) {
+        public UserInfoDto getUserInfo(Authentication authentication, JwtAuthenticationToken token) {
 
         List<String> roles = authentication.getAuthorities().stream()
                 .map(auth -> auth.getAuthority().replaceFirst("ROLE_", "").toUpperCase())

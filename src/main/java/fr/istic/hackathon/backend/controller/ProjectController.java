@@ -34,8 +34,7 @@ public class ProjectController {
     @PostMapping(value = "/",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<ProjectDto> createProject(@RequestBody ProjectDto projectDto) {
+        public ResponseEntity<ProjectDto> createProject(@RequestBody ProjectDto projectDto) {
         return new ResponseEntity<>(projectService.createProject(projectDto), HttpStatus.CREATED);
     }
 
@@ -45,8 +44,7 @@ public class ProjectController {
             method = RequestMethod.GET,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<List<ProjectDto>> listProjects() {
+        public ResponseEntity<List<ProjectDto>> listProjects() {
         return new ResponseEntity<>(projectService.listProject(), HttpStatus.CREATED);
     }
 
@@ -55,8 +53,7 @@ public class ProjectController {
             method = RequestMethod.GET,
             value = "/{projectId}/profile-employees/"
     )
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<List<ProfileEmployeeDto>> listEmployeeInProject(
+        public ResponseEntity<List<ProfileEmployeeDto>> listEmployeeInProject(
             @PathVariable @Nonnull Long projectId
     ) {
         return new ResponseEntity<>(
@@ -71,15 +68,13 @@ public class ProjectController {
             value = "/{id}",
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<ProjectDto> getProjectById(@PathVariable Long id) {
+        public ResponseEntity<ProjectDto> getProjectById(@PathVariable Long id) {
         return ResponseEntity.ok(projectService.getProjectById(id));
     }
 
     @Operation(summary = "Assign a employee to a project")
     @PostMapping("/{projectId}/profile-employees/{employeeId}/")
-    @PreAuthorize("hasRole('CTO')")
-    @ApiResponse(responseCode = "409", description = "Employee already assign to this project.")
+        @ApiResponse(responseCode = "409", description = "Employee already assign to this project.")
     public ResponseEntity<EmployeeWithProjectDto> createEmployeeWithProject(
             @PathVariable @Nonnull Long projectId,
             @PathVariable @Nonnull Long employeeId,
@@ -103,8 +98,7 @@ public class ProjectController {
             value = "/{projectId}/profile-employees/{employeeId}/"
     )
     @ApiResponse(responseCode = "404", description = "Employee not assigned to this project.")
-    @PreAuthorize("hasRole('CTO')")
-    public void removeEmployeeWithProject(
+        public void removeEmployeeWithProject(
             @PathVariable @Nonnull Long projectId,
             @PathVariable @Nonnull Long employeeId
     ) {

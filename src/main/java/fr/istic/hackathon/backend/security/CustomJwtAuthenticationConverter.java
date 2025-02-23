@@ -19,7 +19,7 @@ public class CustomJwtAuthenticationConverter implements Converter<Jwt, JwtAuthe
     public JwtAuthenticationToken convert(@NotNull Jwt jwt) {
         Map<String, Collection<String>> realmAccess = jwt.getClaim("realm_access");
         Collection<String> roles = realmAccess.get("roles");
-        LOGGER.log(Level.FINE, () -> "Roles : [" + String.join(", ", roles) + "]");
+        LOGGER.log(Level.SEVERE, () -> "Roles : [" + String.join(", ", roles) + "]");
 
         List<SimpleGrantedAuthority> grantedAuthorities = roles.stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role))

@@ -30,8 +30,7 @@ public class TemplateQueryController {
             method = RequestMethod.GET,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    @PreAuthorize("hasRole('CTO')")
-    @ApiResponse(responseCode = "200", description = "Operation succeed.")
+        @ApiResponse(responseCode = "200", description = "Operation succeed.")
     public ResponseEntity<List<TemplateQueryDto>> getTemplates() {
         return ResponseEntity.ok(templateQueryService.getTemplates());
     }
@@ -43,8 +42,7 @@ public class TemplateQueryController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<TemplateQueryDto> createTemplate(@RequestBody @Nonnull CreateTemplateQueryDto dto) {
+        public ResponseEntity<TemplateQueryDto> createTemplate(@RequestBody @Nonnull CreateTemplateQueryDto dto) {
         return ResponseEntity.ok(templateQueryService.createTemplate(dto));
     }
 
@@ -56,8 +54,7 @@ public class TemplateQueryController {
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
     @ApiResponse(responseCode = "401", description = "This template is owned by another CTO.")
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<TemplateQueryDto> getTemplate(@PathVariable @Nonnull Long id) {
+        public ResponseEntity<TemplateQueryDto> getTemplate(@PathVariable @Nonnull Long id) {
         return ResponseEntity.ok(templateQueryService.getTemplateById(id));
     }
 
@@ -68,8 +65,7 @@ public class TemplateQueryController {
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
     @ApiResponse(responseCode = "401", description = "This template is owned by another CTO.")
-    @PreAuthorize("hasRole('CTO')")
-    public ResponseEntity<Long> deleteTemplate(@PathVariable @Nonnull Long id) {
+        public ResponseEntity<Long> deleteTemplate(@PathVariable @Nonnull Long id) {
         return ResponseEntity.ok(templateQueryService.deleteTemplateById(id));
     }
 
