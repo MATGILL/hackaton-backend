@@ -53,7 +53,7 @@ public class ProjectController {
     @Operation(summary = "List employee in project")
     @RequestMapping(
             method = RequestMethod.GET,
-            value = "/{projectId}/employees/"
+            value = "/{projectId}/profile-employees/"
     )
     @PreAuthorize("hasRole('CTO')")
     public ResponseEntity<List<ProfileEmployeeDto>> listEmployeeInProject(
@@ -77,7 +77,7 @@ public class ProjectController {
     }
 
     @Operation(summary = "Assign a employee to a project")
-    @PostMapping("/{projectId}/employees/{employeeId}/")
+    @PostMapping("/{projectId}/profile-employees/{employeeId}/")
     @PreAuthorize("hasRole('CTO')")
     @ApiResponse(responseCode = "409", description = "Employee already assign to this project.")
     public ResponseEntity<EmployeeWithProjectDto> createEmployeeWithProject(
@@ -100,7 +100,7 @@ public class ProjectController {
     @Operation(summary = "Unassign a employee from a project")
     @RequestMapping(
             method = RequestMethod.DELETE,
-            value = "/{projectId}/employees/{employeeId}/"
+            value = "/{projectId}/profile-employees/{employeeId}/"
     )
     @ApiResponse(responseCode = "404", description = "Employee not assigned to this project.")
     @PreAuthorize("hasRole('CTO')")
