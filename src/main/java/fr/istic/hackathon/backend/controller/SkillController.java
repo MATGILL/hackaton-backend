@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,6 +30,7 @@ public class SkillController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
     public List<SkillDto> getSkills() {
         return skillService.getSkillDto();
     }
