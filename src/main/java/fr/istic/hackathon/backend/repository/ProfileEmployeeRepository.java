@@ -1,5 +1,6 @@
 package fr.istic.hackathon.backend.repository;
 
+import fr.istic.hackathon.backend.model.EmployeeWithProject;
 import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Project;
 import fr.istic.hackathon.backend.model.dto.ProjectDto;
@@ -42,11 +43,18 @@ public interface ProfileEmployeeRepository extends JpaRepository<ProfileEmployee
             Pageable pageable);
 
 
-    @Modifying
     @Query("""
             SELECT p
             FROM EmployeeWithProject e RIGHT JOIN FETCH Project p ON e.id.projectId = p.id
             WHERE e.id.profileEmployeeId = :employeeId
             """)
     List<Project> getProjectByProfileEmployeeId(@Param("employeeId") Long employeeId);
+
+
+    @Query("""
+            SELECT e
+            FROM EmployeeWithProject e
+            WHERE e.id.profileEmployeeId = :employeeId
+            """)
+    List<EmployeeWithProject> getEmployeeAssignByProjectId(@Param("employeeId") Long employeeId);
 }

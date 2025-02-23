@@ -1,6 +1,7 @@
 package fr.istic.hackathon.backend.service.impl;
 
 import fr.istic.hackathon.backend.exception.*;
+import fr.istic.hackathon.backend.mapper.EmployeeWithProjectMapper;
 import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
 import fr.istic.hackathon.backend.mapper.ProjectMapper;
 import fr.istic.hackathon.backend.mapper.SkillMapper;
@@ -8,10 +9,7 @@ import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
-import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
-import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
-import fr.istic.hackathon.backend.model.dto.SkillDto;
-import fr.istic.hackathon.backend.model.dto.ProjectDto;
+import fr.istic.hackathon.backend.model.dto.*;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.SiteRepository;
 import fr.istic.hackathon.backend.repository.SkillRepository;
@@ -41,6 +39,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     private final SkillRepository skillRepository;
     private final SiteRepository siteRepository;
     private final ProfileEmployeeMapper profileEmployeeMapper;
+    private final EmployeeWithProjectMapper employeeWithProjectMapper;
     private final SkillMapper skillMapper;
     private final ProjectMapper projectMapper;
 
@@ -146,14 +145,14 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     }
 
     @Override
-    public List<ProjectDto> getProjectByEmployeeId(Long id) {
+    public List<EmployeeWithProjectDto> getProjectByEmployeeId(Long id) {
         if(!profileEmployeeRepository.existsById(id)) {
             throw new ProfileEmployeeNotFoundException("No profile employee found with is " + id);
         }
 
-        return profileEmployeeRepository.getProjectByProfileEmployeeId(id)
+        return profileEmployeeRepository.getEmployeeAssignByProjectId(id)
                 .stream()
-                .map(projectMapper::toDto)
+                .map(employeeWithProjectMapper::toDto)
                 .toList();
     }
 
