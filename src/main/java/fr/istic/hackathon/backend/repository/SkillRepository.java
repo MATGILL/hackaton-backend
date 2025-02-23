@@ -1,6 +1,7 @@
 package fr.istic.hackathon.backend.repository;
 
 import fr.istic.hackathon.backend.model.Skill;
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -17,6 +18,17 @@ public interface SkillRepository extends JpaRepository<Skill, Long> {
     @Query(value = "SELECT s.keyword FROM skill s " +
             "JOIN employee_with_skill ews ON s.id_skill = ews.fk_id_skill " +
             "WHERE ews.fk_id_profile_employee = :employeeId", nativeQuery = true)
-    List<String> findSkillByEmployeeId(@Param("employeeId") Long employeeId);
+    List<String> findSkillKyewordsByEmployeeId(@Param("employeeId") Long employeeId);
+
+
+    @Query(value = """
+                SELECT
+                    s.id_skill AS id,
+                    s.keyword AS keyword
+                FROM skill s
+                JOIN employee_with_skill ews ON s.id_skill = ews.fk_id_skill
+                WHERE ews.fk_id_profile_employee = :employeeId
+            """, nativeQuery = true)
+    List<SkillDto> findSkillByEmployeeId(@Param("employeeId") Long employeeId);
 
 }
