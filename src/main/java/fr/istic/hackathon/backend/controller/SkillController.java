@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,6 +20,7 @@ import java.util.logging.Logger;
 @RequestMapping("/api/v1/skills")
 @Tag(name = "Skill")
 @AllArgsConstructor
+@CrossOrigin(origins = " http://back-svc.indianajobs.svc.cluster.local")
 public class SkillController {
 
     private final Logger logger = Logger.getLogger(SkillController.class.getName());
