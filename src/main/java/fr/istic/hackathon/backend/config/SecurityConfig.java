@@ -46,7 +46,7 @@ public class SecurityConfig {
 
         // Authorization
         http.authorizeHttpRequests(requests -> {
-            final List<String> allowedPaths = Stream.of("/api/v1/**",
+            final List<String> allowedPaths = Stream.of("*","/api/v1/**",
                     "/actuator/**",
                     "/swagger-ui.html",
                     "/swagger-ui/**",
@@ -78,10 +78,11 @@ public class SecurityConfig {
 
     private CorsConfigurationSource apiConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(List.of("https://application.francecentral.cloudapp.azure.com", "https://172.189.19.214", "http://application.francecentral.cloudapp.azure.com", "http://172.189.19.214"));
+        configuration.setAllowedOriginPatterns(List.of("*"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
         configuration.setExposedHeaders(List.of("Location"));
+        configuration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
