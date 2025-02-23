@@ -20,7 +20,6 @@ import java.util.logging.Logger;
 @RequestMapping("/api/v1/skills")
 @Tag(name = "Skill")
 @AllArgsConstructor
-@CrossOrigin(origins = " http://back-svc.indianajobs.svc.cluster.local")
 public class SkillController {
 
     private final Logger logger = Logger.getLogger(SkillController.class.getName());
