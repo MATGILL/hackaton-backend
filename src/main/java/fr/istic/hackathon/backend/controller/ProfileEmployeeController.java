@@ -69,7 +69,7 @@ public class ProfileEmployeeController {
      */
     @Operation(summary = "List employee profile")
     @GetMapping(value = "/profile-employees", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('HR')")
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
     public ResponseEntity<EmployeePageDto> findAllEmployees(
             @RequestParam int pageNo,
             @RequestParam int itemPerPage,
