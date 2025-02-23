@@ -26,6 +26,7 @@ public interface ProfileEmployeeService {
                                          LocalDateTime startDate, LocalDateTime endDate,
                                          int pageNo, int itemPerPage);
 
+    ProfileEmployeeDto putProfileEmployee(Long id, ProfileEmployeeDto profileEmployeeDto);
 
     List<ProjectDto> getProjectByEmployeeId(Long id);
 }

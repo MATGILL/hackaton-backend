@@ -7,4 +7,6 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface SiteMapper {
     SiteDto toDto(Site site);
+
+    Site toEntity(SiteDto siteDto);
 }
