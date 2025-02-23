@@ -26,10 +26,13 @@ public class CustomProfileEmployeeRepositoryImpl implements CustomProfileEmploye
                 pe.first_name AS firstname,
                 pe.last_name AS lastname,
                 pe.mail AS mail,
-                s.name AS site,
+                s.id_site AS id_site,
+                s.name AS site_name,
                 pe.experience_years AS experience_year,
-                sk.id AS id_skill
+                sk.id_skill AS id_skill,
                 sk.keyword AS skill_keyword
+            
+                
             FROM profile_employee pe
             LEFT JOIN employee_with_skill ews ON pe.id_profile_employee = ews.fk_id_profile_employee
             LEFT JOIN skill sk ON ews.fk_id_skill = sk.id_skill
