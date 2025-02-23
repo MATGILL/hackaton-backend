@@ -1,6 +1,7 @@
 package fr.istic.hackathon.backend.transformer.impl;
 
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import fr.istic.hackathon.backend.transformer.AbstractResultTransformer;
 import jakarta.annotation.Nonnull;
 
@@ -28,7 +29,10 @@ public final class ProfileEmployeeDtoTransformer extends AbstractResultTransform
     @Override
     protected ProfileEmployeeDto transformTuple() {
         long profileEmployeeId = getTupleValue(ProfileEmployeeDto.ID_ALIAS, Long.class);
-        return profileEmployeeDtoMap.merge(profileEmployeeId, new ProfileEmployeeDto(super.tuples, aliasToIndexMap), ProfileEmployeeDto::concat);
+        //gather info to build a skillDto à chaque ligne
+        Long skillId = getTupleValue(ProfileEmployeeDto.SKILL_ID_ALIAS, Long.class);
+        String skillKeyword = getTupleValue(ProfileEmployeeDto.SKILL_KEYWORD_ALIAS, String.class);
+        return profileEmployeeDtoMap.merge(profileEmployeeId, new ProfileEmployeeDto(super.tuples, aliasToIndexMap, new SkillDto(skillId, skillKeyword)), ProfileEmployeeDto::concat);
     }
 
     @Override
