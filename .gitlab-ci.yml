@@ -48,5 +48,3 @@ build_push:
     - echo "Push completed!"
   tags:
     - pierre_runner
-  only:
-    - main
