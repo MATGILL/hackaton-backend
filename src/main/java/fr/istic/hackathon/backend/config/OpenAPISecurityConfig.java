@@ -32,8 +32,17 @@ public class OpenAPISecurityConfig {
                                         .bearerFormat("JWT")))
                 .addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH_SCHEME))
                 .info(new Info()
-                        .title("Todos Management Service")
-                        .description("A service providing todos.")
+                        .title("Employee Management API")
+                        .description(
+                                """
+                                This API is used to manage employee allocation on project,\s
+                                it designed for CTO and HR.
+                                
+                                It allow HR to create and manage employee profile,\s
+                                CTO can search employee profile that match some requirements (i.e experience, skill, ...)\s
+                                and assign them to project for a given period of time.\s
+                                """
+                        )
                         .version("1.0"));
     }
 }
