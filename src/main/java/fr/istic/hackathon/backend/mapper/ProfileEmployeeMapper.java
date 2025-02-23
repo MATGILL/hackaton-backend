@@ -4,6 +4,7 @@ import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -15,12 +16,12 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface ProfileEmployeeMapper {
 
-    @Mapping(target = "siteName", source = "site.name")
-    @Mapping(target = "skillKeywords", expression = "java(keywords)")
-    ProfileEmployeeDto toDto(ProfileEmployee profileEmployee, @Context List<String> keywords);
+    @Mapping(target = "siteDto", source = "site")
+    @Mapping(target = "skillDtos", expression = "java(skillsDto)")
+    ProfileEmployeeDto toDto(ProfileEmployee profileEmployee, @Context List<SkillDto> skillsDto);
 
-    @Mapping(target = "siteName", source = "site.name")
-    @Mapping(target = "skillKeywords", source = "skills", qualifiedByName = "mapSkills")
+    @Mapping(target = "siteDto", source = "site")
+    @Mapping(target = "skillDtos", source = "skills", qualifiedByName = "mapSkills")
     ProfileEmployeeDto toDto(ProfileEmployee profileEmployee);
 
 
@@ -35,8 +36,8 @@ public interface ProfileEmployeeMapper {
 
 
     @Named("mapSkills")
-    default List<String> mapSkills(List<Skill> skills) {
-        return skills != null ? skills.stream().map(Skill::getKeyword).collect(Collectors.toList()) : List.of();
+    default List<SkillDto> mapSkills(List<Skill> skillsDto) {
+        return skillsDto != null ? skillsDto.stream().map(skill -> new SkillDto(skill.getId(), skill.getKeyword())).collect(Collectors.toList()) : List.of();
     }
 
 }
