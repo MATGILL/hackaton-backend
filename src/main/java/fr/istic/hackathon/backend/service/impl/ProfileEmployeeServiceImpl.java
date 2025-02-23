@@ -1,11 +1,9 @@
 package fr.istic.hackathon.backend.service.impl;
 
-import fr.istic.hackathon.backend.exception.PaginationException;
-import fr.istic.hackathon.backend.exception.ProfileEmployeeNotFoundException;
-import fr.istic.hackathon.backend.exception.SiteNotFoundException;
-import fr.istic.hackathon.backend.exception.SkillNotFoundException;
+import fr.istic.hackathon.backend.exception.*;
 import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
 import fr.istic.hackathon.backend.mapper.ProjectMapper;
+import fr.istic.hackathon.backend.mapper.SkillMapper;
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Site;
@@ -43,6 +41,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     private final SkillRepository skillRepository;
     private final SiteRepository siteRepository;
     private final ProfileEmployeeMapper profileEmployeeMapper;
+    private final SkillMapper skillMapper;
     private final ProjectMapper projectMapper;
 
     @Override
@@ -57,21 +56,17 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         Site site = siteRepository.findSiteByName(profileEmployeeDto.siteName())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour le nom: " + profileEmployeeDto.siteName()));
 
-        List<String> keywords = profileEmployeeDto.skillDtos().stream().map(SkillDto::keyword).collect(Collectors.toList());
-        List<Skill> skills = skillRepository.findSkillsByKeywords(keywords);
+        List<Skill> skills = profileEmployeeDto.skillDtos().stream().map(skillMapper::toEntity).collect(Collectors.toList());
+        skills.forEach(skill -> {
+            Skill skillEntity = skillRepository.findById(skill.getId())
+                    .orElseThrow(() -> new SkillNotFoundException("Compétence introuvable pour l'id: " + skill.getId()));
 
-        if (skills.size() != keywords.size()) {
-            List<String> foundKeywords = skills.stream()
-                    .map(Skill::getKeyword)
-                    .toList();
-            List<String> missingKeywords = keywords.stream()
-                    .filter(keyword -> !foundKeywords.contains(keyword))
-                    .toList();
-
-            if (!missingKeywords.isEmpty()) {
-                throw new SkillNotFoundException("Compétence introuvable pour le mot-clé: " + missingKeywords.getFirst());
+            if (!Objects.equals(skillEntity.getKeyword(), skill.getKeyword())) {
+                throw new SkillDataMismatchException("Différence détectée pour la compétence avec ID " + skill.getId() +
+                        ": valeur reçue = " + skill.getKeyword() + ", valeur stockée = " + skillEntity.getKeyword());
             }
-        }
+        });
+
 
         ProfileEmployee profile = profileEmployeeMapper.toEntity(profileEmployeeDto, site, skills);
         ProfileEmployee saveProfile = profileEmployeeRepository.save(profile);
