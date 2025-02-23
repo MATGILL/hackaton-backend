@@ -28,7 +28,6 @@ public class SkillController {
     @Operation(summary = "List skill")
     @RequestMapping(
             method = RequestMethod.GET,
-            value = "/",
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
