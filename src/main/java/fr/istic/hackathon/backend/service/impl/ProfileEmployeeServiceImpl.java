@@ -3,13 +3,15 @@ package fr.istic.hackathon.backend.service.impl;
 import fr.istic.hackathon.backend.exception.*;
 import fr.istic.hackathon.backend.mapper.EmployeeWithProjectMapper;
 import fr.istic.hackathon.backend.mapper.ProfileEmployeeMapper;
-import fr.istic.hackathon.backend.mapper.ProjectMapper;
 import fr.istic.hackathon.backend.mapper.SkillMapper;
 import fr.istic.hackathon.backend.model.ExperienceType;
 import fr.istic.hackathon.backend.model.ProfileEmployee;
 import fr.istic.hackathon.backend.model.Site;
 import fr.istic.hackathon.backend.model.Skill;
 import fr.istic.hackathon.backend.model.dto.*;
+import fr.istic.hackathon.backend.model.dto.EmployeePageDto;
+import fr.istic.hackathon.backend.model.dto.ProfileEmployeeDto;
+import fr.istic.hackathon.backend.model.dto.SkillDto;
 import fr.istic.hackathon.backend.repository.ProfileEmployeeRepository;
 import fr.istic.hackathon.backend.repository.SiteRepository;
 import fr.istic.hackathon.backend.repository.SkillRepository;
@@ -41,7 +43,6 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
     private final ProfileEmployeeMapper profileEmployeeMapper;
     private final EmployeeWithProjectMapper employeeWithProjectMapper;
     private final SkillMapper skillMapper;
-    private final ProjectMapper projectMapper;
 
     @Override
     public ProfileEmployeeDto getProfileEmployeeById(Long id) {
@@ -55,7 +56,7 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         Site site = siteRepository.findById(profileEmployeeDto.siteDto().id())
                 .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour l'id: " + profileEmployeeDto.siteDto().name()));
 
-        if(!Objects.equals(profileEmployeeDto.siteDto().name(), site.getName())){
+        if (!Objects.equals(profileEmployeeDto.siteDto().name(), site.getName())) {
             throw new SiteDataMismatchException("Différence détectée pour le site avec ID " + site.getId() +
                     ": valeur reçue = " + profileEmployeeDto.siteDto().name() + ", valeur stockée = " + site.getName());
         }
@@ -76,6 +77,57 @@ public class ProfileEmployeeServiceImpl implements ProfileEmployeeService {
         ProfileEmployee saveProfile = profileEmployeeRepository.save(profile);
         return profileEmployeeMapper.toDto(saveProfile);
     }
+
+
+    @Override
+    @Transactional
+    public ProfileEmployeeDto putProfileEmployee(Long id, ProfileEmployeeDto profileEmployeeDto) {
+        // Vérifier si le profil de l'employé existe
+        ProfileEmployee existingProfile = profileEmployeeRepository.findById(id)
+                .orElseThrow(() -> new ProfileEmployeeNotFoundException("No profile employee found with id " + id));
+
+        // Récupérer le site existant
+        Site site = siteRepository.findById(profileEmployeeDto.siteDto().id())
+                .orElseThrow(() -> new SiteNotFoundException("Site introuvable pour l'id: " + profileEmployeeDto.siteDto().id()));
+
+        if (!Objects.equals(profileEmployeeDto.siteDto().name(), site.getName())) {
+            throw new SiteDataMismatchException("Différence détectée pour le site avec ID " + site.getId() +
+                    ": valeur reçue = " + profileEmployeeDto.siteDto().name() + ", valeur stockée = " + site.getName());
+        }
+
+        // Mettre à jour les compétences
+        List<Skill> updatedSkills = profileEmployeeDto.skillDtos().stream()
+                .map(skillDto -> {
+                    if (skillDto.id() != null) {
+                        // Si l'ID existe, récupérer la compétence existante
+                        Skill existingSkill = skillRepository.findById(skillDto.id())
+                                .orElseThrow(() -> new SkillNotFoundException("Compétence introuvable pour l'id: " + skillDto.id()));
+
+                        // Vérifier la correspondance des mots-clés
+                        if (!Objects.equals(existingSkill.getKeyword(), skillDto.keyword())) {
+                            throw new SkillDataMismatchException("Différence détectée pour la compétence avec ID " + existingSkill.getId() +
+                                    ": valeur reçue = " + skillDto.keyword() + ", valeur stockée = " + existingSkill.getKeyword());
+                        }
+
+                        return existingSkill;
+                    }
+                    // Ne rien ajouter pour les compétences sans ID
+                    return null;
+                })
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
+        // Mettre à jour le profil existant avec les nouvelles données
+        existingProfile.setFirstName(profileEmployeeDto.firstName());
+        existingProfile.setLastName(profileEmployeeDto.lastName());
+        existingProfile.setSite(site);
+        existingProfile.setSkills(updatedSkills);
+
+        // Sauvegarder les modifications
+        ProfileEmployee updatedProfile = profileEmployeeRepository.save(existingProfile);
+        return profileEmployeeMapper.toDto(updatedProfile);
+    }
+
 
     @Override
     @Transactional

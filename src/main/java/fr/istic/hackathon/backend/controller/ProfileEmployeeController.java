@@ -45,6 +45,16 @@ public class ProfileEmployeeController {
         return ResponseEntity.ok(profileEmployeeService.getProfileEmployeeById(id));
     }
 
+    @Operation(summary = "Update employee profile")
+    @PutMapping(value = "/profile-employee/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ProfileEmployeeDto> putEmployee(
+            @PathVariable Long id,
+            @RequestBody ProfileEmployeeDto profileEmployeeDto) {
+        ProfileEmployeeDto updatedProfile = profileEmployeeService.putProfileEmployee(id, profileEmployeeDto);
+        return new ResponseEntity<>(updatedProfile, HttpStatus.OK);
+    }
+
+
     /**
      * Crée un nouvel employé.
      *
