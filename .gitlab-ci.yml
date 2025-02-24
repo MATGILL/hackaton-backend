@@ -34,7 +34,7 @@ maven_test:
   after_script:
     echo "Tests finished"
   tags:
-    - pierre_runner
+    - gabriel_runner
 
 build_push:
   extends:
