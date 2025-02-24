@@ -31,7 +31,8 @@ public class SkillController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     @ApiResponse(responseCode = "200", description = "Operation succeed.")
-        public List<SkillDto> getSkills() {
+    @PreAuthorize("hasRole('HR') or hasRole('CTO')")
+    public List<SkillDto> getSkills() {
         return skillService.getSkillDto();
     }
 

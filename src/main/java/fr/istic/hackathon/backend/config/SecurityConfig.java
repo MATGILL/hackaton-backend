@@ -49,11 +49,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(requests -> {
             // Chemins autorisés sans authentification
             final List<String> allowedPaths = Stream.of(
-                    "/api/v1/**",
-                    "/actuator/**",
-                    "/swagger-ui.html",
-                    "/swagger-ui/**",
-                    "/v3/api-docs/**"
+                    "/**"
             ).collect(Collectors.toList());
 
             // En dev, on autorise aussi /error
